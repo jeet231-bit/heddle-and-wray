@@ -1,0 +1,96 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/practice",
+      "destination": "/practice.html"
+    },
+    {
+      "source": "/practice/strategy",
+      "destination": "/practice/strategy.html"
+    },
+    {
+      "source": "/practice/transactions",
+      "destination": "/practice/transactions.html"
+    },
+    {
+      "source": "/practice/capital-raising",
+      "destination": "/practice/capital-raising.html"
+    },
+    {
+      "source": "/practice/market-entry",
+      "destination": "/practice/market-entry.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights.html"
+    },
+    {
+      "source": "/insights/buyers-read-monthly-accounts",
+      "destination": "/insights/buyers-read-monthly-accounts.html"
+    },
+    {
+      "source": "/insights/three-kinds-of-money",
+      "destination": "/insights/three-kinds-of-money.html"
+    },
+    {
+      "source": "/insights/open-the-office-last",
+      "destination": "/insights/open-the-office-last.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/offices",
+      "destination": "/offices.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers.html"
+    },
+    {
+      "source": "/careers/associate-transactions",
+      "destination": "/careers/associate-transactions.html"
+    },
+    {
+      "source": "/careers/analyst-strategy",
+      "destination": "/careers/analyst-strategy.html"
+    },
+    {
+      "source": "/careers/vice-president-capital-raising",
+      "destination": "/careers/vice-president-capital-raising.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ]
+}
