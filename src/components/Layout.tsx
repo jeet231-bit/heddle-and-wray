@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
+import { buttonVariants } from './ui/button-variants'
 import { practiceAreas, site } from '../content'
 
 const nav = [
@@ -47,7 +48,7 @@ function Header() {
           {nav.map(([to, label]) => (
             <NavLink key={to} to={to} className={`inline-flex min-h-11 items-center hover:underline ${mark}`}>{label}</NavLink>
           ))}
-          <NavLink to="/contact" className="btn min-h-11 bg-madder px-5 text-white hover:bg-vat">Contact</NavLink>
+          <NavLink to="/contact" className={buttonVariants({ size: 'sm' })}>Contact</NavLink>
         </nav>
         <button
           ref={toggle}
@@ -106,7 +107,7 @@ export function CallToAction({ area }: { area?: string }) {
         <h2 className="max-w-[14ch] text-title">Tell us what you are deciding.</h2>
         <div>
           <p className="max-w-md text-lede text-rose">A partner reads every enquiry. If we are the wrong firm for it, we will say so.</p>
-          <Link to={area ? `/contact?area=${area}` : '/contact'} className="btn mt-8 bg-weld text-ink hover:bg-white">Discuss a mandate</Link>
+          <Link to={area ? `/contact?area=${area}` : '/contact'} className={buttonVariants({ variant: 'gold', className: 'mt-8' })}>Discuss a mandate</Link>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { buttonVariants } from './ui/button-variants'
 import { site } from '../content'
 
 const still = (
@@ -65,7 +66,7 @@ export function Hero() {
         <h1 className="max-w-[11ch] text-display">{site.positioning}</h1>
         <p className="mt-7 max-w-[27rem] text-lede text-rose">{site.intro}</p>
         <div className="mt-9">
-          <Link to="/contact" className="btn bg-weld text-ink hover:bg-white">Discuss a mandate</Link>
+          <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>Discuss a mandate</Link>
         </div>
       </div>
       <Cloth />

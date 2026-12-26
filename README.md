@@ -7,7 +7,7 @@ A heddle is the part of a loom that lifts each thread so the others can pass thr
 ## What to look at
 
 - **The hero** is drawn in WebGL2 without a 3D library, and loads after the text. People who prefer reduced motion get a still image.
-- **The admin demo** at `/admin` accepts any sign-in. Edit an article and it changes across the site, in your browser only.
+- **The admin demo** at `/admin` accepts any sign-in. Edit an article, preview it and save, and it changes across the site, in your browser only.
 - **The offices page** shows live local times and the hours each pair of offices shares, including daylight saving.
 
 ## Run it
@@ -27,4 +27,4 @@ All the words, people, offices, roles and articles are in `src/content.ts`. Addi
 
 ## Built with
 
-React, TypeScript, Vite, Tailwind CSS and React Router. Typefaces are Anek Latin and Source Serif 4, both self-hosted.
+React, TypeScript, Vite, Tailwind CSS and React Router. Forms, tabs, dialogs and the admin screens use shadcn/ui, restyled in `src/components/ui`. Small transitions use Motion, and the clock digits are adapted from the Counter on React Bits. Typefaces are Anek Latin and Source Serif 4, both self-hosted.

@@ -1,8 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { checkEmail, ConceptNote, Done, Field, FieldError, settle, text, type Errors } from '../components/Form'
+import { Swap } from '../components/Motion'
 import { PageHead } from '../components/PageHead'
 import { Portrait } from '../components/Portrait'
+import { Button } from '../components/ui/button'
+import { Label } from '../components/ui/label'
+import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group'
 import { areaBySlug, personBySlug, practiceAreas, site } from '../content'
 import { useHydrated } from '../lib/time'
 
@@ -37,43 +41,45 @@ export function Contact() {
         {sent !== null && area && lead ? (
           <Done title={`Thank you, ${sent}`}>
             <p>On a live site, your {area.name.toLowerCase()} enquiry would now be with {lead.name} in {lead.city}, and you would have a reply within two working days.</p>
-            <p><button type="button" className="link min-h-11 font-medium text-madder" onClick={() => setSent(null)}>Write another enquiry</button></p>
+            <p><Button type="button" variant="link" onClick={() => setSent(null)}>Write another enquiry</Button></p>
           </Done>
         ) : (
           <form noValidate onSubmit={submit} className="space-y-8">
             <ConceptNote>This form is a demonstration. Nothing you type leaves your browser.</ConceptNote>
-            <fieldset aria-describedby={errors.area ? 'area-error' : undefined}>
-              <legend className="text-[1.125rem] font-medium">What is it about?</legend>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div>
+              <p id="area-label" className="font-sans text-[1.125rem] font-medium">What is it about?</p>
+              <RadioGroup
+                id="area-choices"
+                name="area"
+                aria-labelledby="area-label"
+                aria-describedby={errors.area ? 'area-error' : undefined}
+                value={area?.slug ?? ''}
+                onValueChange={(slug) => {
+                  setPicked(slug)
+                  setErrors(({ area: _fixed, ...rest }) => rest)
+                }}
+                className="mt-3 sm:grid-cols-2"
+              >
                 {practiceAreas.map((a) => (
-                  <label key={a.slug} className="flex min-h-14 cursor-pointer items-center gap-3 border border-[#85818c] bg-white px-4 text-[1.125rem] has-checked:border-madder has-checked:bg-madder has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-madder">
-                    <input
-                      type="radio"
-                      name="area"
-                      value={a.slug}
-                      checked={area?.slug === a.slug}
-                      onChange={() => {
-                        setPicked(a.slug)
-                        setErrors(({ area: _fixed, ...rest }) => rest)
-                      }}
-                      className="h-5 w-5 accent-weld outline-none"
-                    />
+                  <Label key={a.slug} className="flex min-h-14 cursor-pointer items-center gap-3 border border-input bg-card px-4 font-normal transition-colors duration-150 has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-primary-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary">
+                    <RadioGroupItem value={a.slug} className="outline-none" />
                     {a.name}
-                  </label>
+                  </Label>
                 ))}
-              </div>
+              </RadioGroup>
               <FieldError name="area" error={errors.area} />
-            </fieldset>
+            </div>
             <Field name="name" label="Your name" autoComplete="name" error={errors.name} />
             <Field name="email" label="Email address" type="email" autoComplete="email" error={errors.email} />
             <Field name="company" label="Company (optional)" autoComplete="organization" />
             <Field name="message" label="What are you deciding?" hint="Two or three sentences are plenty." rows={6} error={errors.message} />
-            <button className="btn bg-madder text-white hover:bg-vat">Send enquiry</button>
+            <Button>Send enquiry</Button>
           </form>
         )}
         <aside>
           <h2 className="text-sub">Who will read it</h2>
           <div aria-live="polite" className="mt-5">
+            <Swap id={lead?.slug ?? 'none'}>
             {area && lead ? (
               <>
                 <div className="w-44"><Portrait slug={lead.slug} /></div>
@@ -83,6 +89,7 @@ export function Contact() {
             ) : (
               <p className="max-w-xs text-slate">Choose a practice area and we will show you the partner who receives it.</p>
             )}
+            </Swap>
           </div>
           <p className="mt-10 font-sans text-[1.0625rem] text-slate">Or write to<br /><span className="text-ink">{site.email}</span><br />(an invented address)</p>
         </aside>

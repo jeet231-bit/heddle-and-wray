@@ -1,18 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { Layout } from './components/Layout'
 import { site } from './content'
 import { useInsights } from './lib/insightStore'
 import { metaFor } from './lib/meta'
-import { About } from './pages/About'
-import { Admin } from './pages/Admin'
-import { Careers, RolePage } from './pages/Careers'
-import { Contact } from './pages/Contact'
-import { Home } from './pages/Home'
-import { InsightPage, Insights } from './pages/Insights'
+import { pages } from './pages'
 import { NotFound } from './pages/NotFound'
-import { Offices } from './pages/Offices'
-import { AreaPage, Practice } from './pages/Practice'
 
 function PageEffects() {
   const { pathname } = useLocation()
@@ -44,20 +37,12 @@ export function App() {
     <>
       <PageEffects />
       <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/practice" element={<Practice />} />
-          <Route path="/practice/:slug" element={<AreaPage />} />
-          <Route path="/insights" element={<Insights />} />
-          <Route path="/insights/:slug" element={<InsightPage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/offices" element={<Offices />} />
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/careers/:slug" element={<RolePage />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense>
+          <Routes>
+            {pages.map(({ path, Page }) => <Route key={path} path={path} element={<Page />} />)}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </Layout>
     </>
   )

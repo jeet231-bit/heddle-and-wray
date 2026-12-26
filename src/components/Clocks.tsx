@@ -1,3 +1,4 @@
+import { RollingTime } from './RollingTime'
 import { offices, type Office } from '../content'
 import { clock, localParts, officeStatus, useNow, utcOffset } from '../lib/time'
 
@@ -7,7 +8,7 @@ export function Clock({ office, now }: { office: Office; now: Date | null }) {
   return (
     <div>
       <p className="font-sans text-[clamp(3.25rem,2.4rem+3.4vw,5.25rem)] leading-none font-medium tracking-[-0.03em] tabular-nums">
-        {parts ? <time dateTime={parts.time}>{parts.time}</time> : <span aria-hidden="true">--:--</span>}
+        {parts ? <RollingTime time={parts.time} /> : <span aria-hidden="true">--:--</span>}
       </p>
       <p className="mt-2 flex items-center gap-2.5 font-sans text-[1.0625rem] text-slate">
         <span aria-hidden="true" className={`h-1 w-6 shrink-0 ${status?.open ? 'bg-weld' : 'bg-[#a9a5b0]'}`} />
