@@ -14,7 +14,8 @@
       900,
       1440,
       2200
-    ]
+    ],
+    "tint": true
   },
   "hero-tall": {
     "alt": "Marine Drive, Mumbai, at dusk",
@@ -31,115 +32,113 @@
       480,
       720,
       900
-    ]
+    ],
+    "tint": true
   },
   "mumbai": {
-    "alt": "The Bandra-Worli Sea Link in Mumbai at dusk",
-    "by": "Ishaan Sen",
-    "page": "https://unsplash.com/photos/a-long-suspension-bridge-over-the-ocean-at-sunset-PkWaGNTWbcE",
-    "raw": "https://images.unsplash.com/photo-1776964176666-b44e86f5f45c"
+    "alt": "South Mumbai’s towers and rooftops on a clear day",
+    "by": "Ameya Khandekar",
+    "page": "https://unsplash.com/photos/a-view-of-a-city-with-tall-buildings-b539ebDym90",
+    "raw": "https://images.unsplash.com/photo-1648197685224-18c96a8d116d"
   },
   "dubai": {
-    "alt": "Dubai’s towers under heavy cloud at dusk",
-    "by": "Ahmed Aldaie",
-    "page": "https://unsplash.com/photos/burj-khalifa-skyline-in-dubai-aKj9uDanF18",
-    "raw": "https://images.unsplash.com/photo-1651467606797-e1c660cf3fda"
+    "alt": "The Burj Khalifa and downtown Dubai under a blue sky",
+    "by": "Nick Fewings",
+    "page": "https://unsplash.com/photos/a-view-of-a-city-with-tall-buildings-v3F5gFBRwCA",
+    "raw": "https://images.unsplash.com/photo-1579525612525-053cd3e8cbd7"
   },
   "new-york": {
-    "alt": "Midtown Manhattan as the lights come on",
-    "by": "Marcelo Cidrack",
-    "page": "https://unsplash.com/photos/aerial-view-of-city-buildings-during-night-time-g5av3rkhbT4",
-    "raw": "https://images.unsplash.com/photo-1588466290073-ddd47dcfb980"
+    "alt": "Lower Manhattan from the water on a bright day",
+    "by": "Massimiliano Morosinotto",
+    "page": "https://unsplash.com/photos/new-york-city-skyline-with-one-world-trade-center-_ZEk8iXVWyI",
+    "raw": "https://images.unsplash.com/photo-1765187275519-547fb2d0bb6a"
   },
   "boardroom": {
-    "alt": "An empty boardroom with sun across the table",
-    "by": "Nastuh Abootalebi",
-    "page": "https://unsplash.com/photos/pink-dining-table-with-four-chairs-inside-room-J1rNS2qv8BQ",
-    "raw": "https://images.unsplash.com/photo-1497366858526-0766cadbe8fa"
+    "alt": "A bright boardroom with white chairs along a long table",
+    "by": "Danielle Cerullo",
+    "page": "https://unsplash.com/photos/white-and-gray-office-rolling-chairs-bIZJRVBLfOM",
+    "raw": "https://images.unsplash.com/photo-1582653291997-079a1c04e5a1"
   },
-  "pen": {
-    "alt": "A fountain pen resting on a sheet of paper under a lamp",
-    "by": "Sunrise King",
-    "page": "https://unsplash.com/photos/a-pen-sitting-on-top-of-a-table-next-to-a-light-dyFnG8xZi3s",
-    "raw": "https://images.unsplash.com/photo-1642262860616-86636cf0ee76"
+  "signing": {
+    "alt": "A hand holding a pen over a printed agreement",
+    "by": "Cytonn Photography",
+    "page": "https://unsplash.com/photos/person-writing-on-white-paper-GJao3ZTX9gU",
+    "raw": "https://images.unsplash.com/photo-1521791055366-0d553872125f"
   },
   "columns": {
-    "alt": "Tall stone columns with daylight between them",
-    "by": "Margaret Giatras",
-    "page": "https://unsplash.com/photos/tall-marble-columns-leading-to-bright-light-tY6wwBNNar0",
-    "raw": "https://images.unsplash.com/photo-1773433409467-52a8181c0b94"
+    "alt": "Pale stone columns seen from below",
+    "by": "Jesse Collins",
+    "page": "https://unsplash.com/photos/gray-stone-columns-worms-eye-view-photo-ICXMkhRdquA",
+    "raw": "https://images.unsplash.com/photo-1483600516620-7254872369ae"
   },
-  "ship": {
-    "alt": "A cargo ship on the horizon at sunset",
-    "by": "JF Martin",
-    "page": "https://unsplash.com/photos/brown-and-black-cruise-on-sea-E-Zl0aLRQK8",
-    "raw": "https://images.unsplash.com/photo-1574610558877-11a112d4c5e5"
+  "port": {
+    "alt": "Containers and cranes at a port beside a blue sea",
+    "by": "Olga Subach",
+    "page": "https://unsplash.com/photos/aerial-view-photo-of-freight-containers-Zuxxq0iHkN4",
+    "raw": "https://images.unsplash.com/photo-1562892302-97faedd66f1c"
   },
-  "flasks": {
-    "alt": "Three laboratory flasks casting long shadows",
-    "by": "Brecht Corbeel",
-    "page": "https://unsplash.com/photos/three-glass-flasks-on-cork-stands-iMe4s65BJmQ",
-    "raw": "https://images.unsplash.com/photo-1791825781535-9c220052b508"
-  },
-  "cartons": {
-    "alt": "Cardboard cartons seen from above",
-    "by": "Luke Heibert",
-    "page": "https://unsplash.com/photos/a-lot-of-brown-boxes-that-are-open-gthSas4oYC0",
-    "raw": "https://images.unsplash.com/photo-1700165644892-3dd6b67b25bc"
+  "table": {
+    "alt": "A wooden meeting table beside a sunny window",
+    "by": "Dane Deaner",
+    "page": "https://unsplash.com/photos/beige-wooden-conference-table-_-KLkj7on_c",
+    "raw": "https://images.unsplash.com/photo-1517502884422-41eaead166d4"
   },
   "warehouse": {
     "alt": "A long warehouse aisle with full shelves",
     "by": "Lance Chang",
     "page": "https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-shelves-h3pVxOIpnzk",
-    "raw": "https://images.unsplash.com/photo-1644079446600-219068676743"
+    "raw": "https://images.unsplash.com/photo-1644079446600-219068676743",
+    "lift": 0.8
   },
   "spices": {
     "alt": "Bowls of ground spices heaped into cones",
     "by": "loli mass",
     "page": "https://unsplash.com/photos/a-variety-of-different-colored-spices-in-bowls-ob3t8XVTWF4",
-    "raw": "https://images.unsplash.com/photo-1635355995448-77b02d33621d"
+    "raw": "https://images.unsplash.com/photo-1635355995448-77b02d33621d",
+    "lift": 0.72
   },
-  "harbour": {
-    "alt": "Harbour cranes lit up at night",
-    "by": "Razvan Mirel",
-    "page": "https://unsplash.com/photos/cargo-ship-on-dock-during-night-time-lkf7R1hMF7Y",
-    "raw": "https://images.unsplash.com/photo-1621697944804-d0a393f7e01a"
+  "dock": {
+    "alt": "A floating dry dock with cranes",
+    "by": "Rasmus Andersen",
+    "page": "https://unsplash.com/photos/floating-dry-dock-with-harbor-cranes-nfpXt_5OLIA",
+    "raw": "https://images.unsplash.com/photo-1788772663313-faff6d5a9368"
   },
-  "ledger": {
-    "alt": "An old handwritten ledger",
-    "by": "camera obscura",
-    "page": "https://unsplash.com/photos/a-close-up-of-an-old-open-ledger-with-handwritten-notes-rvVhr2LngP4",
-    "raw": "https://images.unsplash.com/photo-1760307837453-ce60cb209e52"
+  "charts": {
+    "alt": "Printed charts, a notebook and a calculator on a desk",
+    "by": "Jakub Żerdzicki",
+    "page": "https://unsplash.com/photos/a-person-holding-a-piece-of-paper-over-a-laptop-9PwLeZA-RGc",
+    "raw": "https://images.unsplash.com/photo-1711097383282-28097ae16b1d"
   },
-  "arches": {
-    "alt": "A row of stone arches lit from below",
-    "by": "Aram Ramazyan",
-    "page": "https://unsplash.com/photos/arches-are-lit-up-in-a-dimly-lit-hallway-rcTjqfCTuas",
-    "raw": "https://images.unsplash.com/photo-1749675288046-0b12b5b7721c"
+  "bank": {
+    "alt": "A pale stone facade with tall columns against a blue sky",
+    "by": "Jakub Pabis",
+    "page": "https://unsplash.com/photos/a-tall-building-with-a-clock-on-the-top-of-it-6wteX_V2gpQ",
+    "raw": "https://images.unsplash.com/photo-1639428908360-2fb953cace62"
   },
   "empty-office": {
-    "alt": "A long empty table in front of tall windows",
-    "by": "THE 9TH",
-    "page": "https://unsplash.com/photos/brown-wooden-table-with-chairs-gp4dCvu6_m0",
-    "raw": "https://images.unsplash.com/photo-1615480790440-857ddab70034"
+    "alt": "A large, nearly empty office with sun on the floor",
+    "by": "JIRAN FAMILY",
+    "page": "https://unsplash.com/photos/a-room-with-a-lot-of-chairs-and-tables-SNJKJqKL8ps",
+    "raw": "https://images.unsplash.com/photo-1685602728726-76e0340cd1fc"
   },
   "loom": {
     "alt": "Hands working at a loom",
     "by": "Chris Chow",
     "page": "https://unsplash.com/photos/person-holding-white-paper-towel-OQ1LDghuOEk",
-    "raw": "https://images.unsplash.com/photo-1597371140946-cfd3dd5a76b9"
+    "raw": "https://images.unsplash.com/photo-1597371140946-cfd3dd5a76b9",
+    "lift": 0.62
   },
-  "windows": {
-    "alt": "Figures in silhouette looking out over a city",
-    "by": "Charles Forerunner",
-    "page": "https://unsplash.com/photos/people-standing-inside-city-building-3fPXt37X6UQ",
-    "raw": "https://images.unsplash.com/39/lIZrwvbeRuuzqOoWJUEn_Photoaday_CSD%20%281%20of%201%29-5.jpg"
+  "lobby": {
+    "alt": "A bright lobby with floor-to-ceiling windows",
+    "by": "JIRAN FAMILY",
+    "page": "https://unsplash.com/photos/a-large-room-with-a-lot-of-windows-and-chairs-TCoEDIg2hcY",
+    "raw": "https://images.unsplash.com/photo-1685602805987-043a1d78f28c"
   },
   "facade": {
-    "alt": "Lit windows in a dark office building",
-    "by": "HYEWON HWANG",
-    "page": "https://unsplash.com/photos/illuminated-office-windows-on-skyscraper-facade-YG5DI8OPAME",
-    "raw": "https://images.unsplash.com/photo-1790955208165-e4419c9a6356"
+    "alt": "The corner of a white building against a pale sky",
+    "by": "Andre Benz",
+    "page": "https://unsplash.com/photos/white-pyramid-structure-RRshxnCn8Lk",
+    "raw": "https://images.unsplash.com/photo-1492714673295-07efb43ddaf8"
   },
   "fins": {
     "alt": "Concrete columns stepping up against the sky",

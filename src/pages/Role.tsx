@@ -53,9 +53,9 @@ export function RolePage() {
     <>
       <PageHead title={role.title}>
         <p>{role.summary}</p>
-        <p className="mt-3 font-sans text-[1.125rem] text-ink">{role.city}, {role.type.toLowerCase()}</p>
+        <p className="mt-3 text-[1rem] text-ink">{role.city}, {role.type.toLowerCase()}</p>
       </PageHead>
-      <section className="bg-white">
+      <section className="night">
         <div className="wrap section grid gap-x-16 gap-y-12 md:grid-cols-2">
           {lists.map(([title, items]) => (
             <div key={title}>

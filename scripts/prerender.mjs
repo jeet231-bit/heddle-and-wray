@@ -46,7 +46,8 @@ function page(path, is404 = false) {
     `<meta name="description" content="${description}" />`,
     is404 ? '<meta name="page" content="404" />' : `<link rel="canonical" href="${url}" />`,
     meta.noindex ? '<meta name="robots" content="noindex" />' : '',
-    ...fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`),
+    // The serif is only used in articles.
+    ...fonts.filter((f) => !f.startsWith('source-serif') || path.startsWith('/insights/')).map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`),
     ...scripts(path).map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${escape(site.name)}" />`,

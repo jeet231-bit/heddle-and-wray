@@ -29,7 +29,7 @@ export function Field({ name, label, error, hint, type = 'text', rows, autoCompl
   return (
     <div>
       <Label htmlFor={name}>{label}</Label>
-      {hint && <p id={`${name}-hint`} className="font-sans text-[1rem] leading-snug text-slate">{hint}</p>}
+      {hint && <p id={`${name}-hint`} className="text-[0.9375rem] leading-snug text-slate">{hint}</p>}
       <div className="mt-2">{rows ? <Textarea rows={rows} {...props} /> : <Input type={type} {...props} />}</div>
       <FieldError name={name} error={error} />
     </div>
@@ -37,7 +37,7 @@ export function Field({ name, label, error, hint, type = 'text', rows, autoCompl
 }
 
 export const FieldError = ({ name, error }: { name: string; error?: string }) =>
-  error ? <p id={`${name}-error`} className="mt-2 font-sans text-[1.0625rem] font-medium text-madder">{error}</p> : null
+  error ? <p id={`${name}-error`} className="mt-2 text-[1rem] font-medium text-madder">{error}</p> : null
 
 export const text = (data: FormData, name: string) => String(data.get(name) ?? '').trim()
 
@@ -56,7 +56,7 @@ export function settle(event: FormEvent<HTMLFormElement>, checks: Errors): Error
 }
 
 export function ConceptNote({ children }: { children: ReactNode }) {
-  return <p className="border-l-4 border-madder py-1 pl-4 font-sans text-[1.0625rem] leading-snug">{children}</p>
+  return <p className="border-l-4 border-madder py-1 pl-4 text-[1rem] leading-snug">{children}</p>
 }
 
 export function Done({ title, children }: { title: string; children: ReactNode }) {

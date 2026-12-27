@@ -21,7 +21,7 @@ function Digit({ value }: { value: string }) {
   }, [value, shown])
 
   return (
-    <span className="inline-block h-[1em] w-[0.46em] overflow-hidden text-center align-top">
+    <span className="inline-block h-[1em] w-[0.6em] overflow-hidden text-center align-top">
       <span key={shown} ref={strip} className="relative block">
         <span className="block h-[1em]">{shown}</span>
         {shown !== value && <span className="absolute top-full left-0 block h-[1em]">{value}</span>}
@@ -35,7 +35,7 @@ export function RollingTime({ time }: { time: string }) {
   return (
     <time dateTime={time}>
       <span className="sr-only">{time}</span>
-      <span aria-hidden="true">{[...time].map((c, i) => (c === ':' ? <span key={i}>:</span> : <Digit key={i} value={c} />))}</span>
+      <span aria-hidden="true">{[...time].map((c, i) => (c === ':' ? <span key={i} className="relative -top-[0.07em]">:</span> : <Digit key={i} value={c} />))}</span>
     </time>
   )
 }

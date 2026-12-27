@@ -15,7 +15,7 @@ const nav = [
 function ConceptLine() {
   return (
     <aside aria-label="About this concept site" className="on-dark bg-ink text-bleached">
-      <p className="wrap py-2 font-sans text-[0.9375rem] leading-snug">
+      <p className="wrap py-2 text-[0.875rem] leading-snug">
         {site.name} is a concept site designed and built by{' '}
         <a href={site.builder.url} className="link">{site.builder.name}</a>. It’s not a real business.
       </p>
@@ -46,8 +46,8 @@ function Header() {
   return (
     <header className={`z-20 ${over ? 'on-dark absolute inset-x-0 text-bleached' : 'relative bg-bleached'}`}>
       <div className="wrap flex min-h-20 items-center justify-between gap-6">
-        <Link to="/" className="font-display text-[1.875rem] leading-none tracking-[-0.01em]">{site.name}</Link>
-        <nav aria-label="Main" className="hidden items-center gap-8 text-[1.125rem] lg:flex">
+        <Link to="/" className="headline inline-flex min-h-11 items-center text-[1.375rem] leading-none">{site.name}</Link>
+        <nav aria-label="Main" className="hidden items-center gap-8 text-[1rem] lg:flex">
           {nav.map(([to, label]) => (
             <NavLink key={to} to={to} className={`inline-flex min-h-11 items-center hover:underline ${mark}`}>{label}</NavLink>
           ))}
@@ -56,7 +56,7 @@ function Header() {
         <button
           ref={toggle}
           type="button"
-          className="min-h-11 px-2 text-[1.125rem] font-medium underline decoration-current decoration-2 underline-offset-8 lg:hidden"
+          className="min-h-11 px-2 text-[1rem] font-medium underline decoration-current decoration-2 underline-offset-8 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen(!open)}
@@ -68,7 +68,7 @@ function Header() {
         <ul className="wrap">
           {[...nav, ['/contact', 'Contact'] as const].map(([to, label]) => (
             <li key={to}>
-              <NavLink to={to} className={`flex min-h-14 items-center font-display text-[2.125rem] leading-none ${mark}`}>{label}</NavLink>
+              <NavLink to={to} className={`headline flex min-h-14 items-center text-[1.625rem] leading-none ${mark}`}>{label}</NavLink>
             </li>
           ))}
         </ul>
@@ -80,10 +80,10 @@ function Header() {
 function Footer() {
   const list = 'space-y-1 [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:underline-offset-4 [&_a]:hover:underline'
   return (
-    <footer className="on-dark border-t border-[#7d3a4c] bg-vat pt-14 pb-16 font-sans text-[1.0625rem] text-rose">
+    <footer className="on-dark bg-ink pt-14 pb-16 text-[1rem] text-[#cdc9d0]">
       <div className="wrap grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
-          <p className="font-display text-[1.875rem] leading-none text-white">{site.name}</p>
+          <p className="headline text-[1.375rem] leading-none text-white">{site.name}</p>
           <p className="mt-4">Mumbai, Dubai and New York.</p>
           <p className="mt-1">{site.email}</p>
         </div>
@@ -103,17 +103,17 @@ function Footer() {
   )
 }
 
-export function CallToAction({ area }: { area?: string }) {
+/** The closing invitation. Use `dark` when the section above it is light. */
+export function CallToAction({ area, dark = false }: { area?: string; dark?: boolean }) {
   return (
-    <section className="on-dark defer relative isolate overflow-hidden bg-vat text-white">
-      <div className="absolute inset-0 -z-10 lg:left-1/3">
-        <Photo name="facade" sizes="(min-width: 1024px) 67vw, 100vw" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-vat)_10%,#43101fb3)]" />
-      </div>
+    <section className={`defer relative ${dark ? 'night' : 'bg-white'}`}>
+      <div className="h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]"><Photo name="facade" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
       <div className="wrap section">
-        <h2 className="max-w-[12ch] text-title">Tell us what you are deciding.</h2>
-        <p className="mt-6 max-w-md text-lede">A partner reads every enquiry. If we are the wrong firm for it, we will say so.</p>
-        <Link to={area ? `/contact?area=${area}` : '/contact'} className={buttonVariants({ variant: 'light', className: 'mt-9' })}>Discuss a mandate</Link>
+        <div className="lg:w-1/2">
+          <h2 className="max-w-[13ch] text-title">Tell us what you are deciding.</h2>
+          <p className="mt-6 max-w-md text-lede text-slate">A partner reads every enquiry. If we are the wrong firm for it, we will say so.</p>
+          <Link to={area ? `/contact?area=${area}` : '/contact'} className={buttonVariants({ variant: dark ? 'light' : 'default', className: 'mt-9' })}>Discuss a mandate</Link>
+        </div>
       </div>
     </section>
   )
@@ -122,7 +122,7 @@ export function CallToAction({ area }: { area?: string }) {
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
-      <a href="#main" className="sr-only z-50 bg-white px-5 py-3 font-sans text-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:px-5 focus:py-3">Skip to content</a>
+      <a href="#main" className="sr-only z-50 bg-white px-5 py-3 text-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:px-5 focus:py-3">Skip to content</a>
       <ConceptLine />
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>

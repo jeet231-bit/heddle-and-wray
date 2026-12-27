@@ -8,15 +8,14 @@ export function CityClock({ office, now, tall = false, as: Name = 'h3' }: { offi
   const parts = now && localParts(now, office.timeZone)
   const status = now && officeStatus(now, office)
   return (
-    <div className={`on-dark relative isolate flex flex-col justify-end overflow-hidden bg-[#14060c] text-bleached ${tall ? 'min-h-[27rem] lg:min-h-[38rem]' : 'min-h-[25rem] lg:min-h-[32rem]'}`}>
-      <div className="absolute inset-0 -z-20"><Photo name={office.photo} sizes={tall ? '(min-width: 1024px) 60vw, 150vw' : '(min-width: 768px) 55vw, 150vw'} /></div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(#14060c00_25%,#14060cd9)]" />
-      <div className="p-6 sm:p-8">
-        <Name className="text-heading">{office.city}</Name>
-        <p className="mt-3 font-display text-[clamp(4.5rem,3.4rem+3.6vw,7rem)] leading-none tracking-[-0.02em]">
+    <div className={`relative flex items-end p-4 lg:p-6 ${tall ? 'min-h-[25rem] lg:min-h-[36rem]' : 'min-h-[25rem] lg:min-h-[30rem]'}`}>
+      <div className="absolute inset-0"><Photo name={office.photo} sizes={tall ? '(min-width: 1024px) 60vw, 150vw' : '(min-width: 768px) 55vw, 150vw'} /></div>
+      <div className="day relative px-5 py-4 lg:px-6 lg:pt-5">
+        <Name className="text-sub">{office.city}</Name>
+        <p className="headline mt-2 whitespace-nowrap text-[clamp(2.75rem,2.3rem+1.6vw,4rem)] leading-none">
           {parts ? <RollingTime time={parts.time} /> : <span aria-hidden="true">--:--</span>}
         </p>
-        <p className="mt-3 font-sans text-[1.0625rem]">{parts && status ? `${parts.weekday}. ${status.text}` : 'Checking local time'}</p>
+        <p className="mt-3 max-w-[15rem] text-[0.9375rem] leading-snug text-slate">{parts && status ? `${parts.weekday}. ${status.text}` : 'Checking local time'}</p>
       </div>
     </div>
   )
@@ -43,19 +42,19 @@ export function WorkingDay() {
       <div className="relative" role="img" aria-label={rows.map((r) => `${r.city} works ${clock(r.from)} to ${clock(r.to)} Dubai time`).join('. ')}>
         {rows.map((r) => (
           <div key={r.city} className="pb-4">
-            <p className="font-sans text-[1.0625rem] font-medium">{r.city}</p>
+            <p className="text-[1rem] font-medium">{r.city}</p>
             <div className="relative h-10 bg-linen">
               <div className="absolute inset-y-0 bg-madder" style={{ left: `${pct(r.from)}%`, width: `${pct(r.to) - pct(r.from)}%` }} />
-              <div className="absolute -inset-y-1 w-[3px] bg-ink outline-2 outline-bleached" style={{ left: `${pct(marker)}%` }} />
+              <div className="absolute -inset-y-1 w-[3px] bg-white outline-2 outline-vat" style={{ left: `${pct(marker)}%` }} />
             </div>
           </div>
         ))}
       </div>
-      <div className="flex justify-between font-sans text-[1rem] text-slate tabular-nums" aria-hidden="true">
+      <div className="flex justify-between text-[0.9375rem] text-slate tabular-nums" aria-hidden="true">
         {[6, 12, 18, 24, 30].map((h) => <span key={h}>{clock(h)}</span>)}
       </div>
       <p className="mt-6 max-w-[38rem]">
-        Shown in Dubai time. On a working day, Mumbai and Dubai share {hours(shared(0, 1))}, and Dubai and New York share {hours(shared(1, 2))}. The dark line is now, {clock(marker)} in Dubai.
+        Shown in Dubai time. On a working day, Mumbai and Dubai share {hours(shared(0, 1))}, and Dubai and New York share {hours(shared(1, 2))}. The white line is now, {clock(marker)} in Dubai.
       </p>
     </div>
   )

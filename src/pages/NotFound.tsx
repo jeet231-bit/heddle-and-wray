@@ -7,7 +7,7 @@ export function NotFound() {
     <>
       <PageHead title="We dropped a thread">
         <p>There is no page at this address. It may have moved, or the link may be mistyped.</p>
-        <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-sans text-[1.125rem] font-medium text-madder">
+        <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[1rem] font-medium text-madder">
           <Link to="/" className="link">Go to the homepage</Link>
           <Link to="/practice" className="link">Practice areas</Link>
           <Link to="/contact" className="link">Contact</Link>

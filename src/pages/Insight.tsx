@@ -18,10 +18,10 @@ export function InsightPage() {
     <>
       <article className="break-words">
         <header className="wrap pt-14 pb-12 lg:pt-20">
-          <h1 className="max-w-[19ch] text-title">{insight.title}</h1>
+          <h1 className="max-w-[22ch] text-title">{insight.title}</h1>
           <p className="mt-7 max-w-[38rem] text-lede text-slate">{insight.summary}</p>
           {insight.edited && (
-            <p className="mt-8 max-w-[38rem] border-l-4 border-madder pl-4 font-sans text-[1.0625rem]">
+            <p className="mt-8 max-w-[38rem] border-l-4 border-madder pl-4 text-[1rem]">
               You are reading your own edited version, saved in this browser. <Link to="/admin" className="link text-madder">Change or reset it</Link>
             </p>
           )}
@@ -29,9 +29,9 @@ export function InsightPage() {
         <div className="h-72 sm:h-[28rem] lg:h-[38rem]"><Photo name={insight.photo} sizes="max(100vw, 50rem)" eager /></div>
         <div className="wrap grid gap-x-16 gap-y-14 pt-16 pb-28 lg:grid-cols-[minmax(0,40rem)_1fr]">
           <ArticleBody text={insight.body} />
-          <aside className="font-sans text-[1.0625rem] lg:justify-self-end">
+          <aside className="text-[1rem] lg:justify-self-end">
             <div className="w-36"><Portrait slug={author.slug} /></div>
-            <p className="mt-4 text-[1.25rem] font-medium">{author.name}</p>
+            <p className="mt-4 text-[1.125rem] font-medium">{author.name}</p>
             <p className="text-slate">{author.role}, {author.city}</p>
             <p className="mt-4 text-slate"><time dateTime={insight.date}>{formatDate(insight.date)}</time></p>
             <ul className="mt-4 space-y-1">
@@ -40,7 +40,7 @@ export function InsightPage() {
           </aside>
         </div>
       </article>
-      <section className="bg-linen">
+      <section className="night">
         <div className="wrap section">
           <h2 className="text-heading">Keep reading</h2>
           <ul className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-2">

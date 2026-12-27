@@ -13,13 +13,13 @@ export function Practice() {
       <PageHead title="Four kinds of decision, one way of working">
         <p>Most mandates touch more than one team. You will still have one partner to call.</p>
       </PageHead>
-      <ul className="wrap space-y-14 pb-28 lg:space-y-20">
+      <ul>
         {practiceAreas.map((a, n) => (
-          <li key={a.slug}>
-            <Link to={`/practice/${a.slug}`} className="group grid items-center gap-x-14 gap-y-6 lg:grid-cols-12">
+          <li key={a.slug} className={n % 2 ? 'night' : ''}>
+            <Link to={`/practice/${a.slug}`} className={`wrap group grid items-center gap-x-14 gap-y-7 lg:grid-cols-12 ${n ? 'section' : 'pb-16 lg:pb-28'}`}>
               <span className={`zoom block h-64 sm:h-96 lg:h-[30rem] lg:col-span-7 ${n % 2 ? 'lg:order-last' : ''}`}><Photo name={a.photo} sizes="(min-width: 1024px) 58vw, 120vw" eager={n === 0} /></span>
               <span className="block lg:col-span-5">
-                <span className="block font-display text-title tracking-[-0.015em] decoration-madder decoration-2 underline-offset-8 group-hover:underline">{a.name}</span>
+                <span className="block headline text-title decoration-madder decoration-2 underline-offset-8 group-hover:underline">{a.name}</span>
                 <span className="mt-4 block max-w-[30rem] text-lede text-slate">{a.summary}</span>
                 <span className="mt-5 block max-w-[30rem]">Often starts with: “{a.callUs[0]}”</span>
               </span>
@@ -41,13 +41,14 @@ export function AreaPage() {
   const work = engagements.filter((e) => e.area === area.slug)
   return (
     <>
-      <section className="on-dark relative isolate flex min-h-[34rem] flex-col justify-end overflow-hidden bg-[#14060c] text-bleached lg:min-h-[42rem]">
-        <div className="absolute inset-0 -z-20"><Photo name={area.photo} sizes="max(100vw, 60rem)" eager /></div>
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(#14060c33,#14060cd9)]" />
-        <div className="wrap pt-40 pb-12 lg:pb-16">
-          <h1 className="text-display">{area.name}</h1>
-          <p className="mt-5 max-w-[30ch] font-display text-heading">{area.headline}</p>
+      <section className="night relative">
+        <div className="wrap flex flex-col justify-center py-14 lg:min-h-[38rem] lg:py-20">
+          <div className="lg:w-[46%] lg:pr-8">
+            <h1 className="text-display">{area.name}</h1>
+            <p className="mt-6 max-w-[30ch] text-[clamp(1.25rem,1.1rem+0.7vw,1.625rem)] leading-snug text-slate">{area.headline}</p>
+          </div>
         </div>
+        <div className="h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52%]"><Photo name={area.photo} sizes="(min-width: 1024px) 60vw, 120vw" eager /></div>
       </section>
 
       <section className="wrap section grid gap-x-16 gap-y-14 lg:grid-cols-[1.5fr_1fr]">
@@ -60,13 +61,13 @@ export function AreaPage() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="night">
         <div className="wrap section">
           <h2 className="text-heading">What we take on</h2>
           <dl className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
             {area.work.map((w) => (
               <div key={w.title}>
-                <dt className="font-display text-sub">{w.title}</dt>
+                <dt className="headline text-sub">{w.title}</dt>
                 <dd className="mt-3 text-slate">{w.text}</dd>
               </div>
             ))}
@@ -79,7 +80,7 @@ export function AreaPage() {
         <ol className="space-y-9">
           {area.steps.map((s, n) => (
             <li key={s.title} className="grid grid-cols-[2.75rem_1fr]">
-              <span aria-hidden="true" className="font-display text-sub text-madder">{n + 1}</span>
+              <span aria-hidden="true" className="headline text-sub text-madder">{n + 1}</span>
               <div>
                 <h3 className="text-sub">{s.title}</h3>
                 <p className="mt-2 max-w-[34rem] text-slate">{s.text}</p>
@@ -89,19 +90,19 @@ export function AreaPage() {
         </ol>
       </section>
 
-      <section className="bg-linen">
+      <section className="night">
         <div className="wrap section grid gap-x-16 gap-y-16 lg:grid-cols-[1fr_1.5fr]">
           <div className="max-w-64">
             <Portrait slug={lead.slug} />
             <h2 className="mt-5 text-sub">{lead.name}</h2>
-            <p className="font-sans text-[1.0625rem] text-slate">Leads {area.name.toLowerCase()} from {lead.city}</p>
+            <p className="text-[1rem] text-slate">Leads {area.name.toLowerCase()} from {lead.city}</p>
           </div>
           <div>
             <h2 className="text-heading">From our work</h2>
             {work.map((e) => (
               <article key={e.title} className="mt-8">
                 <h3 className="text-sub">{e.title}</h3>
-                <p className="mt-1 font-sans text-[1.0625rem] text-slate">{e.client}</p>
+                <p className="mt-1 text-[1rem] text-slate">{e.client}</p>
                 <p className="mt-3 max-w-[38rem]">{e.text}</p>
               </article>
             ))}

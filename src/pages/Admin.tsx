@@ -130,7 +130,7 @@ function Editor({ slug, onDirty, leave }: { slug: string; onDirty: (dirty: boole
           <Field name="body" label="Text" rows={16} hint="Leave an empty line between paragraphs. Start a line with ## for a subheading." value={draft.body} onChange={change('body')} error={errors.body} />
         </TabsContent>
         <TabsContent value="preview" className="mt-7 bg-card p-7 break-words sm:p-10">
-          <p className="max-w-[19ch] font-display text-title tracking-[-0.015em]">{draft.title || 'No title yet'}</p>
+          <p className="max-w-[19ch] headline text-title">{draft.title || 'No title yet'}</p>
           <p className="mt-6 mb-10 text-lede text-muted-foreground">{draft.summary}</p>
           <ArticleBody text={draft.body} />
         </TabsContent>
@@ -140,7 +140,7 @@ function Editor({ slug, onDirty, leave }: { slug: string; onDirty: (dirty: boole
         <Button variant="link" asChild><Link to={`/insights/${slug}`} onClick={viewArticle}>View article</Link></Button>
         {insight.edited && <ResetButton onReset={reset} />}
       </div>
-      <p role="status" className="mt-7 min-h-7 font-sans text-[1.125rem] font-medium">{status || (dirty ? 'You have unsaved changes.' : '')}</p>
+      <p role="status" className="mt-7 min-h-7 text-[1rem] font-medium">{status || (dirty ? 'You have unsaved changes.' : '')}</p>
     </form>
   )
 }
@@ -172,7 +172,7 @@ function Workspace({ onSignOut }: { onSignOut: () => void }) {
           <h2 id="articles" className="mt-9 mb-3 text-sub">Articles</h2>
           <TabsList aria-labelledby="articles">
             {insights.map((i) => (
-              <TabsTrigger key={i.slug} value={i.slug} className="border-l-4 border-transparent py-3 text-left text-[1.125rem] font-normal data-[state=active]:border-madder data-[state=active]:bg-vat">
+              <TabsTrigger key={i.slug} value={i.slug} className="border-l-4 border-transparent py-3 text-left text-[1rem] font-normal data-[state=active]:border-madder data-[state=active]:bg-vat">
                 {i.title}{i.edited && ' (edited)'}
               </TabsTrigger>
             ))}

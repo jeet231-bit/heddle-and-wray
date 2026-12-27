@@ -26,9 +26,9 @@ export function Hero() {
         <path d={seafront} pathLength="1" className="thread thread-open" strokeWidth="3.4" />
       </svg>
       <div className="wrap flex grow flex-col justify-between gap-60 pt-28 pb-10 lg:pt-36 lg:pb-14">
-        <h1 className="max-w-[5.6em] text-display sm:max-w-[9.4em]">{site.positioning}</h1>
-        <div className="max-w-[27rem] font-sans lg:self-end">
-          <p className="text-[1.125rem] leading-[1.45] sm:text-[1.3125rem]">{site.intro}</p>
+        <h1 className="max-w-[8.4em] text-display sm:max-w-[14.5em]">{site.positioning}</h1>
+        <div className="max-w-[27rem] lg:self-end">
+          <p className="text-[1rem] leading-[1.45] sm:text-[1.1875rem]">{site.intro}</p>
           <Link to="/contact" className={buttonVariants({ className: 'mt-6 hover:bg-bleached hover:text-ink' })}>Discuss a mandate</Link>
         </div>
       </div>

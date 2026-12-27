@@ -30,7 +30,7 @@ export interface Engagement {
   city: City
   client: string
   text: string
-  photo: PhotoName
+  photo?: PhotoName
   outcome: { figure: string; label: string }
 }
 
@@ -127,7 +127,7 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'transactions',
     name: 'Transactions',
-    photo: 'pen',
+    photo: 'signing',
     summary: 'Buying, selling and merging companies, from first conversation to completion.',
     headline: 'Sell once, buy carefully, and know your price before they do.',
     intro:
@@ -179,7 +179,7 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'market-entry',
     name: 'Market entry',
-    photo: 'ship',
+    photo: 'port',
     summary: 'Moving between India, the Gulf and the United States without learning everything twice.',
     headline: 'Enter a new market with customers, not just a licence.',
     intro:
@@ -210,7 +210,7 @@ export const engagements: Engagement[] = [
     city: 'Mumbai',
     client: 'Regional diagnostics group, western India',
     text: 'One wanted to list, one wanted to sell and one wanted neither. We modelled all three routes and spent a day at the family table. They kept the company, sold two outlying labs and agreed the terms on which any of them could leave.',
-    photo: 'flasks',
+    photo: 'table',
     outcome: { figure: '3', label: 'shareholders, one agreement' },
   },
   {
@@ -219,7 +219,6 @@ export const engagements: Engagement[] = [
     city: 'New York',
     client: 'Specialty packaging manufacturer, north-eastern United States',
     text: 'A founder sold a majority stake to an overseas trade buyer and stayed on for three years. Nothing leaked, and the announcement was made on the factory floor.',
-    photo: 'cartons',
     outcome: { figure: '61%', label: 'of the company sold, with the founder staying on' },
   },
   {
@@ -246,7 +245,7 @@ export const engagements: Engagement[] = [
     city: 'Dubai',
     client: 'Marine services company, the Gulf',
     text: 'A first acquisition for a family business. We found an unfunded end-of-service liability in week three, and the price moved to reflect it.',
-    photo: 'harbour',
+    photo: 'dock',
     outcome: { figure: '9%', label: 'off the price after diligence' },
   },
 ]
@@ -254,7 +253,7 @@ export const engagements: Engagement[] = [
 export const insights: Insight[] = [
   {
     slug: 'buyers-read-monthly-accounts',
-    photo: 'ledger',
+    photo: 'charts',
     title: 'Buyers read your monthly accounts before your forecast',
     summary: 'The forecast is an argument. The monthly accounts are evidence. Here is how to make them agree before anyone asks.',
     areas: ['transactions', 'strategy'],
@@ -286,7 +285,7 @@ Sooner or later the forecast and the accounts will point in different directions
   },
   {
     slug: 'three-kinds-of-money',
-    photo: 'arches',
+    photo: 'bank',
     title: 'Three kinds of money, and what each one wants back',
     summary: 'Equity, bank debt and private credit can all pay for the same warehouse. They will not treat you the same way afterwards.',
     areas: ['capital-raising'],

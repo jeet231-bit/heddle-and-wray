@@ -29,7 +29,7 @@ export function Insights() {
           <TabsList aria-label="Filter by practice area">
             {tabs.map((t) => <TabsTrigger key={t.slug} value={t.slug}>{t.name}</TabsTrigger>)}
           </TabsList>
-          <p role="status" className="mt-5 font-sans text-[1.0625rem] text-slate">
+          <p role="status" className="mt-5 text-[1rem] text-slate">
             {shown.length === 1 ? '1 article' : `${shown.length} articles`}{active ? ` on ${active.name.toLowerCase()}` : ''}
           </p>
           <TabsContent value={tab} className="mt-8">
@@ -48,7 +48,7 @@ export function Insights() {
                             <Link to={`/insights/${i.slug}`} className="decoration-madder decoration-2 underline-offset-8 hover:underline">{i.title}</Link>
                           </h2>
                           <p className="mt-4 max-w-[36rem] text-slate">{i.summary}</p>
-                          <p className="mt-4 font-sans text-[1.0625rem] text-slate">
+                          <p className="mt-4 text-[1rem] text-slate">
                             <time dateTime={i.date}>{formatDate(i.date)}</time>, {personBySlug(i.author)?.name}. {minutes(i.body)} minute read.
                           </p>
                         </div>
@@ -61,7 +61,7 @@ export function Insights() {
           </TabsContent>
         </Tabs>
       </section>
-      <CallToAction />
+      <CallToAction dark />
     </>
   )
 }

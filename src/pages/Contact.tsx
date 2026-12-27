@@ -47,7 +47,7 @@ export function Contact() {
           <form noValidate onSubmit={submit} className="space-y-8">
             <ConceptNote>This form is a demonstration. Nothing you type leaves your browser.</ConceptNote>
             <div>
-              <p id="area-label" className="font-sans text-[1.125rem] font-medium">What is it about?</p>
+              <p id="area-label" className="text-[1rem] font-medium">What is it about?</p>
               <RadioGroup
                 id="area-choices"
                 name="area"
@@ -83,15 +83,15 @@ export function Contact() {
             {area && lead ? (
               <>
                 <div className="w-44"><Portrait slug={lead.slug} /></div>
-                <p className="mt-4 font-sans text-[1.25rem] font-medium">{lead.name}</p>
-                <p className="font-sans text-[1.0625rem] text-slate">{lead.role}, {lead.city}</p>
+                <p className="mt-4 text-[1.125rem] font-medium">{lead.name}</p>
+                <p className="text-[1rem] text-slate">{lead.role}, {lead.city}</p>
               </>
             ) : (
               <p className="max-w-xs text-slate">Choose a practice area and we will show you the partner who receives it.</p>
             )}
             </Swap>
           </div>
-          <p className="mt-10 font-sans text-[1.0625rem] text-slate">Or write to<br /><span className="text-ink">{site.email}</span><br />(an invented address)</p>
+          <p className="mt-10 text-[1rem] text-slate">Or write to<br /><span className="text-ink">{site.email}</span><br />(an invented address)</p>
         </aside>
       </section>
     </>
