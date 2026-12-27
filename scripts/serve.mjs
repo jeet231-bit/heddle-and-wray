@@ -11,7 +11,7 @@ const config = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'))
 const rewrites = new Map(config.rewrites.map((r) => [r.source, r.destination]))
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain',
+  '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain',
 }
 const port = Number(process.argv[2]) || 4180
 const isFile = (p) => existsSync(p) && statSync(p).isFile()

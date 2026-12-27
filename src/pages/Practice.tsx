@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router'
 import { CallToAction } from '../components/Layout'
 import { PageHead } from '../components/PageHead'
+import { Photo } from '../components/Photo'
 import { Portrait } from '../components/Portrait'
-import { Weave } from '../components/Weave'
 import { areaBySlug, engagements, personBySlug, practiceAreas } from '../content'
 import { useInsights } from '../lib/insightStore'
 import { NotFound } from './NotFound'
@@ -13,15 +13,15 @@ export function Practice() {
       <PageHead title="Four kinds of decision, one way of working">
         <p>Most mandates touch more than one team. You will still have one partner to call.</p>
       </PageHead>
-      <ul className="wrap space-y-6 pb-28 lg:space-y-10">
-        {practiceAreas.map((a) => (
+      <ul className="wrap space-y-14 pb-28 lg:space-y-20">
+        {practiceAreas.map((a, n) => (
           <li key={a.slug}>
-            <Link to={`/practice/${a.slug}`} className="pull-host group grid bg-white lg:grid-cols-[1fr_1.4fr]">
-              <span className="block h-40 lg:h-full lg:min-h-80"><Weave draft={a.draft} look="madder" cell={20} gold={90} /></span>
-              <span className="block p-7 sm:p-10 lg:p-14">
-                <span className="block font-sans text-heading font-medium tracking-[-0.018em] decoration-weld decoration-[3px] underline-offset-8 group-hover:underline">{a.name}</span>
-                <span className="mt-4 block max-w-[34rem] text-lede text-slate">{a.summary}</span>
-                <span className="mt-6 block max-w-[34rem]">Often starts with: “{a.callUs[0]}”</span>
+            <Link to={`/practice/${a.slug}`} className="group grid items-center gap-x-14 gap-y-6 lg:grid-cols-12">
+              <span className={`zoom block h-64 sm:h-96 lg:h-[30rem] lg:col-span-7 ${n % 2 ? 'lg:order-last' : ''}`}><Photo name={a.photo} sizes="(min-width: 1024px) 58vw, 120vw" eager={n === 0} /></span>
+              <span className="block lg:col-span-5">
+                <span className="block font-display text-title tracking-[-0.015em] decoration-madder decoration-2 underline-offset-8 group-hover:underline">{a.name}</span>
+                <span className="mt-4 block max-w-[30rem] text-lede text-slate">{a.summary}</span>
+                <span className="mt-5 block max-w-[30rem]">Often starts with: “{a.callUs[0]}”</span>
               </span>
             </Link>
           </li>
@@ -41,13 +41,12 @@ export function AreaPage() {
   const work = engagements.filter((e) => e.area === area.slug)
   return (
     <>
-      <section className="on-dark bg-vat text-white">
-        <div className="wrap grid gap-x-16 gap-y-12 pt-14 pb-16 lg:grid-cols-[1.5fr_1fr] lg:py-24">
-          <div>
-            <h1 className="text-title">{area.name}</h1>
-            <p className="mt-6 max-w-[24ch] font-sans text-heading text-rose">{area.headline}</p>
-          </div>
-          <div className="pull-on h-48 lg:h-full lg:min-h-80"><Weave draft={area.draft} look="dark" cell={22} gold={200} /></div>
+      <section className="on-dark relative isolate flex min-h-[34rem] flex-col justify-end overflow-hidden bg-[#14060c] text-bleached lg:min-h-[42rem]">
+        <div className="absolute inset-0 -z-20"><Photo name={area.photo} sizes="max(100vw, 60rem)" eager /></div>
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(#14060c33,#14060cd9)]" />
+        <div className="wrap pt-40 pb-12 lg:pb-16">
+          <h1 className="text-display">{area.name}</h1>
+          <p className="mt-5 max-w-[30ch] font-display text-heading">{area.headline}</p>
         </div>
       </section>
 
@@ -67,7 +66,7 @@ export function AreaPage() {
           <dl className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
             {area.work.map((w) => (
               <div key={w.title}>
-                <dt className="font-sans text-sub font-medium">{w.title}</dt>
+                <dt className="font-display text-sub">{w.title}</dt>
                 <dd className="mt-3 text-slate">{w.text}</dd>
               </div>
             ))}
@@ -80,7 +79,7 @@ export function AreaPage() {
         <ol className="space-y-9">
           {area.steps.map((s, n) => (
             <li key={s.title} className="grid grid-cols-[2.75rem_1fr]">
-              <span aria-hidden="true" className="font-sans text-sub text-madder tabular-nums">{n + 1}</span>
+              <span aria-hidden="true" className="font-display text-sub text-madder">{n + 1}</span>
               <div>
                 <h3 className="text-sub">{s.title}</h3>
                 <p className="mt-2 max-w-[34rem] text-slate">{s.text}</p>

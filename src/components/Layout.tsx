@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
+import { Photo } from './Photo'
 import { buttonVariants } from './ui/button-variants'
 import { practiceAreas, site } from '../content'
 
@@ -24,6 +25,8 @@ function ConceptLine() {
 
 function Header() {
   const { pathname } = useLocation()
+  /** On the homepage the header sits over the hero photo. */
+  const over = pathname === '/'
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
 
@@ -39,21 +42,21 @@ function Header() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
-  const mark = 'decoration-madder decoration-[3px] underline-offset-8 aria-[current=page]:underline'
+  const mark = 'decoration-current decoration-2 underline-offset-8 aria-[current=page]:underline'
   return (
-    <header className="relative z-20 bg-bleached">
+    <header className={`z-20 ${over ? 'on-dark absolute inset-x-0 text-bleached' : 'relative bg-bleached'}`}>
       <div className="wrap flex min-h-20 items-center justify-between gap-6">
-        <Link to="/" className="font-sans text-[1.625rem] leading-none font-semibold tracking-[-0.02em] text-vat">{site.name}</Link>
+        <Link to="/" className="font-display text-[1.875rem] leading-none tracking-[-0.01em]">{site.name}</Link>
         <nav aria-label="Main" className="hidden items-center gap-8 text-[1.125rem] lg:flex">
           {nav.map(([to, label]) => (
             <NavLink key={to} to={to} className={`inline-flex min-h-11 items-center hover:underline ${mark}`}>{label}</NavLink>
           ))}
-          <NavLink to="/contact" className={buttonVariants({ size: 'sm' })}>Contact</NavLink>
+          <NavLink to="/contact" className={buttonVariants({ size: 'sm', variant: over ? 'light' : 'default' })}>Contact</NavLink>
         </nav>
         <button
           ref={toggle}
           type="button"
-          className="min-h-11 px-2 text-[1.125rem] font-medium underline decoration-madder decoration-[3px] underline-offset-8 lg:hidden"
+          className="min-h-11 px-2 text-[1.125rem] font-medium underline decoration-current decoration-2 underline-offset-8 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen(!open)}
@@ -61,11 +64,11 @@ function Header() {
           {open ? 'Close' : 'Menu'}
         </button>
       </div>
-      <nav id="mobile-nav" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-full bg-bleached pb-8 shadow-[0_24px_40px_rgb(29_26_32/0.35)] lg:hidden">
+      <nav id="mobile-nav" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-full bg-vat pt-4 pb-8 text-bleached on-dark lg:hidden">
         <ul className="wrap">
           {[...nav, ['/contact', 'Contact'] as const].map(([to, label]) => (
             <li key={to}>
-              <NavLink to={to} className={`flex min-h-14 items-center text-[1.75rem] font-medium tracking-[-0.015em] ${mark}`}>{label}</NavLink>
+              <NavLink to={to} className={`flex min-h-14 items-center font-display text-[2.125rem] leading-none ${mark}`}>{label}</NavLink>
             </li>
           ))}
         </ul>
@@ -80,7 +83,7 @@ function Footer() {
     <footer className="on-dark border-t border-[#7d3a4c] bg-vat pt-14 pb-16 font-sans text-[1.0625rem] text-rose">
       <div className="wrap grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
-          <p className="text-[1.625rem] leading-none font-semibold tracking-[-0.02em] text-white">{site.name}</p>
+          <p className="font-display text-[1.875rem] leading-none text-white">{site.name}</p>
           <p className="mt-4">Mumbai, Dubai and New York.</p>
           <p className="mt-1">{site.email}</p>
         </div>
@@ -102,13 +105,15 @@ function Footer() {
 
 export function CallToAction({ area }: { area?: string }) {
   return (
-    <section className="on-dark bg-vat text-white">
-      <div className="wrap section grid items-end gap-10 lg:grid-cols-[1.6fr_1fr]">
-        <h2 className="max-w-[14ch] text-title">Tell us what you are deciding.</h2>
-        <div>
-          <p className="max-w-md text-lede text-rose">A partner reads every enquiry. If we are the wrong firm for it, we will say so.</p>
-          <Link to={area ? `/contact?area=${area}` : '/contact'} className={buttonVariants({ variant: 'gold', className: 'mt-8' })}>Discuss a mandate</Link>
-        </div>
+    <section className="on-dark defer relative isolate overflow-hidden bg-vat text-white">
+      <div className="absolute inset-0 -z-10 lg:left-1/3">
+        <Photo name="facade" sizes="(min-width: 1024px) 67vw, 100vw" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-vat)_10%,#43101fb3)]" />
+      </div>
+      <div className="wrap section">
+        <h2 className="max-w-[12ch] text-title">Tell us what you are deciding.</h2>
+        <p className="mt-6 max-w-md text-lede">A partner reads every enquiry. If we are the wrong firm for it, we will say so.</p>
+        <Link to={area ? `/contact?area=${area}` : '/contact'} className={buttonVariants({ variant: 'light', className: 'mt-9' })}>Discuss a mandate</Link>
       </div>
     </section>
   )

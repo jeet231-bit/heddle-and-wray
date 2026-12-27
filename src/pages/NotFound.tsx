@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { PageHead } from '../components/PageHead'
-import { Weave } from '../components/Weave'
+import { Photo } from '../components/Photo'
 
 export function NotFound() {
   return (
@@ -13,7 +13,7 @@ export function NotFound() {
           <Link to="/contact" className="link">Contact</Link>
         </p>
       </PageHead>
-      <div className="h-56"><Weave draft="herringbone" look="madder" cell={18} /></div>
+      <div className="h-80 lg:h-[30rem]"><Photo name="fins" sizes="max(100vw, 45rem)" /></div>
     </>
   )
 }

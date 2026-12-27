@@ -8,6 +8,7 @@ export function vercelConfig(routes) {
     trailingSlash: false,
     rewrites: routes.filter((r) => r !== '/').map((r) => ({ source: r, destination: `${r}.html` })),
     headers: [
+      { source: '/photos/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
       {
         source: '/(.*)',
         headers: [

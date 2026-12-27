@@ -1,75 +1,46 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { buttonVariants } from './ui/button-variants'
 import { site } from '../content'
+import { photos } from '../photos'
+import { srcSet } from './Photo'
+import { buttonVariants } from './ui/button-variants'
 
-const still = (
-  <picture>
-    <source media="(max-width: 1023px)" srcSet="/hero-still-small.webp" />
-    <img src="/hero-still.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-  </picture>
-)
+/** Traces the lights of Marine Drive in the photo's own coordinates, then carries on out to sea. */
+const seafront = 'M-20 1228C130 1172 290 1106 450 1048C640 982 860 938 1080 915C1240 899 1390 890 1530 890C1760 890 1990 878 2240 846'
 
-/** The moving cloth, or the still image for reduced motion and devices that cannot draw it smoothly. */
-function Cloth() {
-  const canvas = useRef<HTMLCanvasElement>(null)
-  const [mode, setMode] = useState<'waiting' | 'moving' | 'still'>('waiting')
-
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setMode('still')
-      return
-    }
-    let stop: (() => void) | null = null
-    let cancelled = false
-    const start = async () => {
-      try {
-        const { startThreads } = await import('../hero/threads')
-        if (cancelled || !canvas.current) return
-        stop = await startThreads(canvas.current, () => setMode('still'))
-        if (cancelled) {
-          stop?.()
-          return
-        }
-        setMode(stop ? 'moving' : 'still')
-      } catch {
-        if (!cancelled) setMode('still')
-      }
-    }
-    // Wait until the page itself is ready, so the words always come first.
-    const whenIdle = () => {
-      if ('requestIdleCallback' in window) requestIdleCallback(() => void start(), { timeout: 1200 })
-      else setTimeout(() => void start(), 200)
-    }
-    if (document.readyState === 'complete') whenIdle()
-    else window.addEventListener('load', whenIdle, { once: true })
-    return () => {
-      cancelled = true
-      window.removeEventListener('load', whenIdle)
-      stop?.()
-    }
-  }, [])
-
+export function Hero() {
+  const wide = '(min-width: 640px)'
   return (
-    <div aria-hidden="true" className="relative h-[19rem] sm:h-[24rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[64%]">
-      <canvas ref={canvas} className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${mode === 'moving' ? 'opacity-100' : 'opacity-0'}`} />
-      {mode === 'still' && still}
-      <noscript>{still}</noscript>
-    </div>
+    <section className="on-dark relative isolate flex min-h-[45rem] flex-col overflow-hidden bg-[#14060c] text-bleached lg:min-h-[min(54rem,calc(100svh-2.25rem))]">
+      <picture>
+        <source type="image/avif" media={wide} srcSet={srcSet('hero-wide', 'avif')} sizes="max(100vw, 85rem)" />
+        <source type="image/avif" srcSet={srcSet('hero-tall', 'avif')} sizes="100vw" />
+        <source type="image/webp" media={wide} srcSet={srcSet('hero-wide', 'webp')} sizes="max(100vw, 85rem)" />
+        <img src="/photos/hero-tall-720.webp" alt={photos['hero-wide'].alt} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      </picture>
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(#14060ccc,#14060c22_45%,#14060c00_60%,#14060ca6)]" />
+      {/* The same crop and centring as the photo, so the thread stays on the seafront at any size. */}
+      <svg aria-hidden="true" viewBox="0 215 2212 1229" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 hidden h-full w-full sm:block">
+        <path d={seafront} pathLength="1" className="thread thread-open" strokeWidth="2.8" />
+      </svg>
+      <svg aria-hidden="true" viewBox="640 0 800 1659" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 h-full w-full sm:hidden">
+        <path d={seafront} pathLength="1" className="thread thread-open" strokeWidth="3.4" />
+      </svg>
+      <div className="wrap flex grow flex-col justify-between gap-60 pt-28 pb-10 lg:pt-36 lg:pb-14">
+        <h1 className="max-w-[5.6em] text-display sm:max-w-[9.4em]">{site.positioning}</h1>
+        <div className="max-w-[27rem] font-sans lg:self-end">
+          <p className="text-[1.125rem] leading-[1.45] sm:text-[1.3125rem]">{site.intro}</p>
+          <Link to="/contact" className={buttonVariants({ className: 'mt-6 hover:bg-bleached hover:text-ink' })}>Discuss a mandate</Link>
+        </div>
+      </div>
+    </section>
   )
 }
 
-export function Hero() {
+/** A single thread crossing the page between two sections. */
+export function Thread() {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-vat text-white">
-      <div className="wrap relative z-10 flex flex-col justify-center pt-12 pb-10 lg:min-h-[min(46rem,calc(100svh-7.5rem))] lg:py-20">
-        <h1 className="max-w-[11ch] text-display">{site.positioning}</h1>
-        <p className="mt-7 max-w-[27rem] text-lede text-rose">{site.intro}</p>
-        <div className="mt-9">
-          <Link to="/contact" className={buttonVariants({ variant: 'gold' })}>Discuss a mandate</Link>
-        </div>
-      </div>
-      <Cloth />
-    </section>
+    <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" className="block h-16 w-full lg:h-28">
+      <path d="M-10 30C240 30 380 104 720 96S1180 20 1450 44" pathLength="1" className="thread thread-scroll" strokeWidth="2" />
+    </svg>
   )
 }

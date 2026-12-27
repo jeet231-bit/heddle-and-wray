@@ -1,0 +1,25 @@
+/** Written by scripts/photos.mjs. Change scripts/photos.json and run: npm run photos */
+export const photos = {
+  'hero-wide': {"alt":"Marine Drive, Mumbai, at dusk","width":2600,"height":1445,"widths":[900,1440,2200]},
+  'hero-tall': {"alt":"Marine Drive, Mumbai, at dusk","width":940,"height":1950,"widths":[480,720,900]},
+  mumbai: {"alt":"The Bandra-Worli Sea Link in Mumbai at dusk","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  dubai: {"alt":"Dubai’s towers under heavy cloud at dusk","width":2600,"height":1690,"widths":[480,800,1200,1800]},
+  'new-york': {"alt":"Midtown Manhattan as the lights come on","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  boardroom: {"alt":"An empty boardroom with sun across the table","width":2600,"height":1736,"widths":[480,800,1200,1800]},
+  pen: {"alt":"A fountain pen resting on a sheet of paper under a lamp","width":2600,"height":1710,"widths":[480,800,1200,1800]},
+  columns: {"alt":"Tall stone columns with daylight between them","width":2600,"height":1463,"widths":[480,800,1200,1800]},
+  ship: {"alt":"A cargo ship on the horizon at sunset","width":2600,"height":1663,"widths":[480,800,1200,1800]},
+  flasks: {"alt":"Three laboratory flasks casting long shadows","width":2600,"height":1463,"widths":[480,800,1200,1800]},
+  cartons: {"alt":"Cardboard cartons seen from above","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  warehouse: {"alt":"A long warehouse aisle with full shelves","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  spices: {"alt":"Bowls of ground spices heaped into cones","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  harbour: {"alt":"Harbour cranes lit up at night","width":2600,"height":1463,"widths":[480,800,1200,1800]},
+  ledger: {"alt":"An old handwritten ledger","width":2600,"height":1952,"widths":[480,800,1200,1800]},
+  arches: {"alt":"A row of stone arches lit from below","width":2600,"height":1737,"widths":[480,800,1200,1800]},
+  'empty-office': {"alt":"A long empty table in front of tall windows","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  loom: {"alt":"Hands working at a loom","width":2600,"height":1689,"widths":[480,800,1200,1800]},
+  windows: {"alt":"Figures in silhouette looking out over a city","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  facade: {"alt":"Lit windows in a dark office building","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  fins: {"alt":"Concrete columns stepping up against the sky","width":2600,"height":1704,"widths":[480,800,1200,1800]},
+}
+export type PhotoName = keyof typeof photos

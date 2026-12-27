@@ -1,7 +1,7 @@
 import { CallToAction } from '../components/Layout'
 import { PageHead } from '../components/PageHead'
+import { Photo } from '../components/Photo'
 import { Portrait } from '../components/Portrait'
-import { Weave } from '../components/Weave'
 import { people, values } from '../content'
 
 export function About() {
@@ -10,7 +10,7 @@ export function About() {
       <PageHead title="A small firm, on purpose">
         <p>Four partners, three offices, and no more mandates than the partners can run themselves.</p>
       </PageHead>
-      <div className="pull-on h-40 lg:h-64"><Weave draft="twill" look="dark" cell={24} gold={480} /></div>
+      <div className="h-80 sm:h-[30rem] lg:h-[40rem]"><Photo name="loom" sizes="max(100vw, 60rem)" eager /></div>
 
       <section className="wrap section grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.7fr]">
         <h2 className="max-w-[12ch] text-heading">Named after two people and part of a loom</h2>
@@ -27,7 +27,7 @@ export function About() {
           <dl className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
             {values.map((v) => (
               <div key={v.title}>
-                <dt className="font-sans text-sub font-medium">{v.title}</dt>
+                <dt className="font-display text-sub">{v.title}</dt>
                 <dd className="mt-3 text-slate">{v.text}</dd>
               </div>
             ))}

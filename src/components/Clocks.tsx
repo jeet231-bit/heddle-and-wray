@@ -1,34 +1,24 @@
+import { Photo } from './Photo'
 import { RollingTime } from './RollingTime'
 import { offices, type Office } from '../content'
 import { clock, localParts, officeStatus, useNow, utcOffset } from '../lib/time'
 
-export function Clock({ office, now }: { office: Office; now: Date | null }) {
+/** A city's photo with its local time over it. */
+export function CityClock({ office, now, tall = false, as: Name = 'h3' }: { office: Office; now: Date | null; tall?: boolean; as?: 'h2' | 'h3' }) {
   const parts = now && localParts(now, office.timeZone)
   const status = now && officeStatus(now, office)
   return (
-    <div>
-      <p className="font-sans text-[clamp(3.25rem,2.4rem+3.4vw,5.25rem)] leading-none font-medium tracking-[-0.03em] tabular-nums">
-        {parts ? <RollingTime time={parts.time} /> : <span aria-hidden="true">--:--</span>}
-      </p>
-      <p className="mt-2 flex items-center gap-2.5 font-sans text-[1.0625rem] text-slate">
-        <span aria-hidden="true" className={`h-1 w-6 shrink-0 ${status?.open ? 'bg-weld' : 'bg-[#a9a5b0]'}`} />
-        {parts && status ? `${parts.weekday}. ${status.text}` : 'Checking local time'}
-      </p>
+    <div className={`on-dark relative isolate flex flex-col justify-end overflow-hidden bg-[#14060c] text-bleached ${tall ? 'min-h-[27rem] lg:min-h-[38rem]' : 'min-h-[25rem] lg:min-h-[32rem]'}`}>
+      <div className="absolute inset-0 -z-20"><Photo name={office.photo} sizes={tall ? '(min-width: 1024px) 60vw, 150vw' : '(min-width: 768px) 55vw, 150vw'} /></div>
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(#14060c00_25%,#14060cd9)]" />
+      <div className="p-6 sm:p-8">
+        <Name className="text-heading">{office.city}</Name>
+        <p className="mt-3 font-display text-[clamp(4.5rem,3.4rem+3.6vw,7rem)] leading-none tracking-[-0.02em]">
+          {parts ? <RollingTime time={parts.time} /> : <span aria-hidden="true">--:--</span>}
+        </p>
+        <p className="mt-3 font-sans text-[1.0625rem]">{parts && status ? `${parts.weekday}. ${status.text}` : 'Checking local time'}</p>
+      </div>
     </div>
-  )
-}
-
-export function ClockRow() {
-  const now = useNow()
-  return (
-    <ul className="grid gap-x-8 gap-y-12 md:grid-cols-3">
-      {offices.map((o) => (
-        <li key={o.city}>
-          <h3 className="mb-3 text-sub">{o.city}</h3>
-          <Clock office={o} now={now} />
-        </li>
-      ))}
-    </ul>
   )
 }
 

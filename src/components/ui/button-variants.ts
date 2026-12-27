@@ -5,7 +5,7 @@ export const buttonVariants = cva('disabled:pointer-events-none disabled:opacity
   variants: {
     variant: {
       default: 'btn bg-primary text-primary-foreground hover:bg-vat',
-      gold: 'btn bg-weld text-foreground hover:bg-white',
+      light: 'btn bg-background text-foreground hover:bg-white',
       outline: 'btn border border-input bg-card text-foreground hover:border-primary hover:bg-muted',
       link: 'link inline-flex min-h-11 items-center font-sans font-medium text-primary',
     },

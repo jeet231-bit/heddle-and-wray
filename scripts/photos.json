@@ -1,0 +1,152 @@
+{
+  "hero-wide": {
+    "alt": "Marine Drive, Mumbai, at dusk",
+    "by": "Nishith Parikh",
+    "page": "https://unsplash.com/photos/a-body-of-water-with-a-city-in-the-background-nsunJX3Q9lg",
+    "raw": "https://images.unsplash.com/photo-1666843527155-14ec5f016802",
+    "crop": [
+      0,
+      0.1295961422543701,
+      1,
+      0.7408077154912598
+    ],
+    "widths": [
+      900,
+      1440,
+      2200
+    ]
+  },
+  "hero-tall": {
+    "alt": "Marine Drive, Mumbai, at dusk",
+    "by": "Nishith Parikh",
+    "page": "https://unsplash.com/photos/a-body-of-water-with-a-city-in-the-background-nsunJX3Q9lg",
+    "raw": "https://images.unsplash.com/photo-1666843527155-14ec5f016802",
+    "crop": [
+      0.28933092224231466,
+      0,
+      0.3616636528028933,
+      1
+    ],
+    "widths": [
+      480,
+      720,
+      900
+    ]
+  },
+  "mumbai": {
+    "alt": "The Bandra-Worli Sea Link in Mumbai at dusk",
+    "by": "Ishaan Sen",
+    "page": "https://unsplash.com/photos/a-long-suspension-bridge-over-the-ocean-at-sunset-PkWaGNTWbcE",
+    "raw": "https://images.unsplash.com/photo-1776964176666-b44e86f5f45c"
+  },
+  "dubai": {
+    "alt": "Dubai’s towers under heavy cloud at dusk",
+    "by": "Ahmed Aldaie",
+    "page": "https://unsplash.com/photos/burj-khalifa-skyline-in-dubai-aKj9uDanF18",
+    "raw": "https://images.unsplash.com/photo-1651467606797-e1c660cf3fda"
+  },
+  "new-york": {
+    "alt": "Midtown Manhattan as the lights come on",
+    "by": "Marcelo Cidrack",
+    "page": "https://unsplash.com/photos/aerial-view-of-city-buildings-during-night-time-g5av3rkhbT4",
+    "raw": "https://images.unsplash.com/photo-1588466290073-ddd47dcfb980"
+  },
+  "boardroom": {
+    "alt": "An empty boardroom with sun across the table",
+    "by": "Nastuh Abootalebi",
+    "page": "https://unsplash.com/photos/pink-dining-table-with-four-chairs-inside-room-J1rNS2qv8BQ",
+    "raw": "https://images.unsplash.com/photo-1497366858526-0766cadbe8fa"
+  },
+  "pen": {
+    "alt": "A fountain pen resting on a sheet of paper under a lamp",
+    "by": "Sunrise King",
+    "page": "https://unsplash.com/photos/a-pen-sitting-on-top-of-a-table-next-to-a-light-dyFnG8xZi3s",
+    "raw": "https://images.unsplash.com/photo-1642262860616-86636cf0ee76"
+  },
+  "columns": {
+    "alt": "Tall stone columns with daylight between them",
+    "by": "Margaret Giatras",
+    "page": "https://unsplash.com/photos/tall-marble-columns-leading-to-bright-light-tY6wwBNNar0",
+    "raw": "https://images.unsplash.com/photo-1773433409467-52a8181c0b94"
+  },
+  "ship": {
+    "alt": "A cargo ship on the horizon at sunset",
+    "by": "JF Martin",
+    "page": "https://unsplash.com/photos/brown-and-black-cruise-on-sea-E-Zl0aLRQK8",
+    "raw": "https://images.unsplash.com/photo-1574610558877-11a112d4c5e5"
+  },
+  "flasks": {
+    "alt": "Three laboratory flasks casting long shadows",
+    "by": "Brecht Corbeel",
+    "page": "https://unsplash.com/photos/three-glass-flasks-on-cork-stands-iMe4s65BJmQ",
+    "raw": "https://images.unsplash.com/photo-1791825781535-9c220052b508"
+  },
+  "cartons": {
+    "alt": "Cardboard cartons seen from above",
+    "by": "Luke Heibert",
+    "page": "https://unsplash.com/photos/a-lot-of-brown-boxes-that-are-open-gthSas4oYC0",
+    "raw": "https://images.unsplash.com/photo-1700165644892-3dd6b67b25bc"
+  },
+  "warehouse": {
+    "alt": "A long warehouse aisle with full shelves",
+    "by": "Lance Chang",
+    "page": "https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-shelves-h3pVxOIpnzk",
+    "raw": "https://images.unsplash.com/photo-1644079446600-219068676743"
+  },
+  "spices": {
+    "alt": "Bowls of ground spices heaped into cones",
+    "by": "loli mass",
+    "page": "https://unsplash.com/photos/a-variety-of-different-colored-spices-in-bowls-ob3t8XVTWF4",
+    "raw": "https://images.unsplash.com/photo-1635355995448-77b02d33621d"
+  },
+  "harbour": {
+    "alt": "Harbour cranes lit up at night",
+    "by": "Razvan Mirel",
+    "page": "https://unsplash.com/photos/cargo-ship-on-dock-during-night-time-lkf7R1hMF7Y",
+    "raw": "https://images.unsplash.com/photo-1621697944804-d0a393f7e01a"
+  },
+  "ledger": {
+    "alt": "An old handwritten ledger",
+    "by": "camera obscura",
+    "page": "https://unsplash.com/photos/a-close-up-of-an-old-open-ledger-with-handwritten-notes-rvVhr2LngP4",
+    "raw": "https://images.unsplash.com/photo-1760307837453-ce60cb209e52"
+  },
+  "arches": {
+    "alt": "A row of stone arches lit from below",
+    "by": "Aram Ramazyan",
+    "page": "https://unsplash.com/photos/arches-are-lit-up-in-a-dimly-lit-hallway-rcTjqfCTuas",
+    "raw": "https://images.unsplash.com/photo-1749675288046-0b12b5b7721c"
+  },
+  "empty-office": {
+    "alt": "A long empty table in front of tall windows",
+    "by": "THE 9TH",
+    "page": "https://unsplash.com/photos/brown-wooden-table-with-chairs-gp4dCvu6_m0",
+    "raw": "https://images.unsplash.com/photo-1615480790440-857ddab70034"
+  },
+  "loom": {
+    "alt": "Hands working at a loom",
+    "by": "Chris Chow",
+    "page": "https://unsplash.com/photos/person-holding-white-paper-towel-OQ1LDghuOEk",
+    "raw": "https://images.unsplash.com/photo-1597371140946-cfd3dd5a76b9"
+  },
+  "windows": {
+    "alt": "Figures in silhouette looking out over a city",
+    "by": "Charles Forerunner",
+    "page": "https://unsplash.com/photos/people-standing-inside-city-building-3fPXt37X6UQ",
+    "raw": "https://images.unsplash.com/39/lIZrwvbeRuuzqOoWJUEn_Photoaday_CSD%20%281%20of%201%29-5.jpg"
+  },
+  "facade": {
+    "alt": "Lit windows in a dark office building",
+    "by": "HYEWON HWANG",
+    "page": "https://unsplash.com/photos/illuminated-office-windows-on-skyscraper-facade-YG5DI8OPAME",
+    "raw": "https://images.unsplash.com/photo-1790955208165-e4419c9a6356"
+  },
+  "fins": {
+    "alt": "Concrete columns stepping up against the sky",
+    "by": "Stephane YAICH",
+    "page": "https://unsplash.com/photos/grayscale-photography-of-concrete-wall-under-cloudy-sky-ZCfQYGEkhJA",
+    "raw": "https://images.unsplash.com/photo-1559755777-d224c95ce158",
+    "flip": true,
+    "smooth": true
+  }
+}

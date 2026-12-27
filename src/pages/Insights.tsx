@@ -2,8 +2,8 @@ import { Link, useSearchParams } from 'react-router'
 import { CallToAction } from '../components/Layout'
 import { PageHead } from '../components/PageHead'
 import { Swap } from '../components/Motion'
+import { Photo } from '../components/Photo'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
-import { Weave } from '../components/Weave'
 import { areaBySlug, personBySlug, practiceAreas } from '../content'
 import { useInsights } from '../lib/insightStore'
 import { formatDate, useHydrated } from '../lib/time'
@@ -34,21 +34,28 @@ export function Insights() {
           </p>
           <TabsContent value={tab} className="mt-8">
             <Swap id={tab}>
-              <ul className="space-y-6">
-                {shown.map((i) => (
-                  <li key={i.slug} className="pull-host grid bg-white md:grid-cols-[14rem_1fr] lg:grid-cols-[20rem_1fr]">
-                    <div className="h-28 md:h-full"><Weave draft={areaBySlug(i.areas[0])!.draft} look="rose" cell={16} gold={70} /></div>
-                    <article className="p-7 sm:p-10">
-                      <h2 className="max-w-[24ch] text-heading">
-                        <Link to={`/insights/${i.slug}`} className="decoration-weld decoration-[3px] underline-offset-8 hover:underline">{i.title}</Link>
-                      </h2>
-                      <p className="mt-4 max-w-[36rem] text-slate">{i.summary}</p>
-                      <p className="mt-5 font-sans text-[1.0625rem] text-slate">
-                        <time dateTime={i.date}>{formatDate(i.date)}</time>, {personBySlug(i.author)?.name}. {minutes(i.body)} minute read.
-                      </p>
-                    </article>
-                  </li>
-                ))}
+              <ul className="grid gap-x-12 gap-y-14 lg:grid-cols-2">
+                {shown.map((i, n) => {
+                  const lead = n === 0
+                  return (
+                    <li key={i.slug} className={lead ? 'lg:col-span-2' : ''}>
+                      <article className={lead ? 'grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1.7fr_1fr]' : ''}>
+                        <Link to={`/insights/${i.slug}`} tabIndex={-1} aria-hidden="true" className={`zoom block ${lead ? 'h-72 sm:h-[32rem]' : 'h-64 sm:h-80'}`}>
+                          <Photo name={i.photo} sizes={lead ? '(min-width: 1024px) 62vw, 130vw' : '(min-width: 1024px) 50vw, 110vw'} eager={lead} />
+                        </Link>
+                        <div className={lead ? '' : 'mt-6'}>
+                          <h2 className="text-heading">
+                            <Link to={`/insights/${i.slug}`} className="decoration-madder decoration-2 underline-offset-8 hover:underline">{i.title}</Link>
+                          </h2>
+                          <p className="mt-4 max-w-[36rem] text-slate">{i.summary}</p>
+                          <p className="mt-4 font-sans text-[1.0625rem] text-slate">
+                            <time dateTime={i.date}>{formatDate(i.date)}</time>, {personBySlug(i.author)?.name}. {minutes(i.body)} minute read.
+                          </p>
+                        </div>
+                      </article>
+                    </li>
+                  )
+                })}
               </ul>
             </Swap>
           </TabsContent>

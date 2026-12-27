@@ -10,7 +10,7 @@ export function RadioGroupItem({ className, ...props }: ComponentProps<typeof Ra
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
-      className={cn('grid size-5 shrink-0 place-items-center rounded-full border border-input bg-card data-[state=checked]:border-weld data-[state=checked]:bg-weld', className)}
+      className={cn('grid size-5 shrink-0 place-items-center rounded-full border border-input bg-card data-[state=checked]:border-card', className)}
       {...props}
     >
       <RadioGroupPrimitive.Indicator data-slot="radio-group-indicator" className="block size-2 rounded-full bg-vat" />

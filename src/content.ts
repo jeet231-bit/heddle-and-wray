@@ -4,6 +4,9 @@
  * vercel.json does not list the new address: run `npm run routes` to update it.
  */
 
+import type { PhotoName } from './photos'
+
+/** The weaves used in the partners' portraits. */
 export type Draft = 'plain' | 'twill' | 'basket' | 'herringbone'
 export type AreaSlug = 'strategy' | 'transactions' | 'capital-raising' | 'market-entry'
 export type City = 'Mumbai' | 'Dubai' | 'New York'
@@ -11,8 +14,7 @@ export type City = 'Mumbai' | 'Dubai' | 'New York'
 export interface PracticeArea {
   slug: AreaSlug
   name: string
-  /** The weave that stands for this area across the site. */
-  draft: Draft
+  photo: PhotoName
   summary: string
   headline: string
   intro: string
@@ -28,12 +30,15 @@ export interface Engagement {
   city: City
   client: string
   text: string
+  photo: PhotoName
+  outcome: { figure: string; label: string }
 }
 
 export interface Insight {
   slug: string
   title: string
   summary: string
+  photo: PhotoName
   areas: AreaSlug[]
   author: string
   /** ISO date */
@@ -52,6 +57,7 @@ export interface Person {
 
 export interface Office {
   city: City
+  photo: PhotoName
   timeZone: string
   /** Local working hours, 24h, Monday to Friday. */
   opens: number
@@ -84,11 +90,19 @@ export const site = {
     'We advise the owners and boards of mid-sized companies on strategy, transactions and raising capital, from Mumbai, Dubai and New York.',
 }
 
+/** Invented, and labelled as invented on the page. */
+export const proof = [
+  { figure: '21', label: 'years advising owners' },
+  { figure: '140', label: 'mandates completed' },
+  { figure: '$2.6bn', label: 'raised for clients' },
+  { figure: '3', label: 'cities, one team' },
+]
+
 export const practiceAreas: PracticeArea[] = [
   {
     slug: 'strategy',
     name: 'Strategy',
-    draft: 'plain',
+    photo: 'boardroom',
     summary: 'Working out what the company should do next, and what it should stop doing.',
     headline: 'Decide what the company is for, then fund only that.',
     intro:
@@ -113,7 +127,7 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'transactions',
     name: 'Transactions',
-    draft: 'twill',
+    photo: 'pen',
     summary: 'Buying, selling and merging companies, from first conversation to completion.',
     headline: 'Sell once, buy carefully, and know your price before they do.',
     intro:
@@ -139,7 +153,7 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'capital-raising',
     name: 'Capital raising',
-    draft: 'basket',
+    photo: 'columns',
     summary: 'Equity, growth debt and the mix between them, on terms you can live with.',
     headline: 'Raise the money that suits the plan, not the money on offer.',
     intro:
@@ -165,7 +179,7 @@ export const practiceAreas: PracticeArea[] = [
   {
     slug: 'market-entry',
     name: 'Market entry',
-    draft: 'herringbone',
+    photo: 'ship',
     summary: 'Moving between India, the Gulf and the United States without learning everything twice.',
     headline: 'Enter a new market with customers, not just a licence.',
     intro:
@@ -196,6 +210,8 @@ export const engagements: Engagement[] = [
     city: 'Mumbai',
     client: 'Regional diagnostics group, western India',
     text: 'One wanted to list, one wanted to sell and one wanted neither. We modelled all three routes and spent a day at the family table. They kept the company, sold two outlying labs and agreed the terms on which any of them could leave.',
+    photo: 'flasks',
+    outcome: { figure: '3', label: 'shareholders, one agreement' },
   },
   {
     title: 'A sale the staff heard about from the owner first',
@@ -203,6 +219,8 @@ export const engagements: Engagement[] = [
     city: 'New York',
     client: 'Specialty packaging manufacturer, north-eastern United States',
     text: 'A founder sold a majority stake to an overseas trade buyer and stayed on for three years. Nothing leaked, and the announcement was made on the factory floor.',
+    photo: 'cartons',
+    outcome: { figure: '61%', label: 'of the company sold, with the founder staying on' },
   },
   {
     title: 'Growth debt for a cold-chain operator',
@@ -210,6 +228,8 @@ export const engagements: Engagement[] = [
     city: 'Dubai',
     client: 'Temperature-controlled logistics company, the Gulf',
     text: 'The company needed four warehouses and did not want a new shareholder. We arranged a facility that is repaid as each site fills.',
+    photo: 'warehouse',
+    outcome: { figure: '$38m', label: 'borrowed, with no new shareholder' },
   },
   {
     title: 'From one American customer to a sales office',
@@ -217,6 +237,8 @@ export const engagements: Engagement[] = [
     city: 'New York',
     client: 'Food ingredients exporter, southern India',
     text: 'Thirty conversations with buyers showed that the demand was in the Midwest, not on the coast. The first office opened there with two people.',
+    photo: 'spices',
+    outcome: { figure: '30', label: 'conversations before the first lease' },
   },
   {
     title: 'Buying the competitor next door',
@@ -224,12 +246,15 @@ export const engagements: Engagement[] = [
     city: 'Dubai',
     client: 'Marine services company, the Gulf',
     text: 'A first acquisition for a family business. We found an unfunded end-of-service liability in week three, and the price moved to reflect it.',
+    photo: 'harbour',
+    outcome: { figure: '9%', label: 'off the price after diligence' },
   },
 ]
 
 export const insights: Insight[] = [
   {
     slug: 'buyers-read-monthly-accounts',
+    photo: 'ledger',
     title: 'Buyers read your monthly accounts before your forecast',
     summary: 'The forecast is an argument. The monthly accounts are evidence. Here is how to make them agree before anyone asks.',
     areas: ['transactions', 'strategy'],
@@ -261,6 +286,7 @@ Sooner or later the forecast and the accounts will point in different directions
   },
   {
     slug: 'three-kinds-of-money',
+    photo: 'arches',
     title: 'Three kinds of money, and what each one wants back',
     summary: 'Equity, bank debt and private credit can all pay for the same warehouse. They will not treat you the same way afterwards.',
     areas: ['capital-raising'],
@@ -294,6 +320,7 @@ The answers rarely match the ranking by interest rate. They are also a better gu
   },
   {
     slug: 'open-the-office-last',
+    photo: 'empty-office',
     title: 'Open the overseas office last',
     summary: 'An office feels like commitment. In a new market it is usually the most expensive way to find out whether anyone wants to buy.',
     areas: ['market-entry', 'strategy'],
@@ -365,6 +392,7 @@ export const values = [
 export const offices: Office[] = [
   {
     city: 'Mumbai',
+    photo: 'mumbai',
     timeZone: 'Asia/Kolkata',
     opens: 9.5,
     closes: 18.5,
@@ -373,6 +401,7 @@ export const offices: Office[] = [
   },
   {
     city: 'Dubai',
+    photo: 'dubai',
     timeZone: 'Asia/Dubai',
     opens: 10,
     closes: 19,
@@ -381,6 +410,7 @@ export const offices: Office[] = [
   },
   {
     city: 'New York',
+    photo: 'new-york',
     timeZone: 'America/New_York',
     opens: 9,
     closes: 18,

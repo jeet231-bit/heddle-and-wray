@@ -56,7 +56,7 @@ export function settle(event: FormEvent<HTMLFormElement>, checks: Errors): Error
 }
 
 export function ConceptNote({ children }: { children: ReactNode }) {
-  return <p className="border-l-4 border-weld py-1 pl-4 font-sans text-[1.0625rem] leading-snug">{children}</p>
+  return <p className="border-l-4 border-madder py-1 pl-4 font-sans text-[1.0625rem] leading-snug">{children}</p>
 }
 
 export function Done({ title, children }: { title: string; children: ReactNode }) {
@@ -66,7 +66,7 @@ export function Done({ title, children }: { title: string; children: ReactNode }
     heading.current?.scrollIntoView({ block: 'center' })
   }, [])
   return (
-    <div className="self-start border-l-4 border-weld bg-white p-7 sm:p-10">
+    <div className="self-start border-l-4 border-madder bg-white p-7 sm:p-10">
       <h2 ref={heading} tabIndex={-1} className="text-heading break-words">{title}</h2>
       <p className="mt-4 text-lede">This is a concept, so nothing was sent or charged.</p>
       <div className="mt-6 space-y-4">{children}</div>

@@ -11,12 +11,12 @@ export function AlertDialogContent({ className, ...props }: ComponentProps<typeo
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay
         data-slot="alert-dialog-overlay"
-        className="fixed inset-0 z-50 bg-vat/75 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in"
+        className="fixed inset-0 z-50 bg-ink/70 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in"
       />
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2.5rem)] max-w-lg -translate-1/2 overflow-y-auto border-t-4 border-weld bg-background p-7 text-foreground sm:p-10 data-[state=closed]:animate-fade-out data-[state=open]:animate-settle',
+          'fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2.5rem)] max-w-lg -translate-1/2 overflow-y-auto bg-background p-7 text-foreground sm:p-10 data-[state=closed]:animate-fade-out data-[state=open]:animate-settle',
           className,
         )}
         {...props}

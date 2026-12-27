@@ -13,13 +13,20 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Libre Caslon Condensed';
+  src: url('@fontsource-variable/libre-caslon-condensed/files/libre-caslon-condensed-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
   --color-vat: #43101f;
   --color-madder: #8c1f3b;
-  --color-bleached: #f4f6f5;
-  --color-linen: #e3e8e6;
+  --color-bleached: #f8f7f4;
+  --color-linen: #ebe8e3;
   --color-ink: #1d1a20;
   --color-slate: #625f69;
   --color-weld: #e0b84c;
@@ -42,17 +49,18 @@
   @keyframes fade-in { from { opacity: 0; } }
   @keyframes settle { from { opacity: 0; translate: -50% calc(-50% + 10px); } }
 
+  --font-display: 'Libre Caslon Condensed', 'Times New Roman', serif;
   --font-sans: 'Anek Latin', Arial, sans-serif;
   --font-serif: 'Source Serif 4', Georgia, serif;
 
-  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
-  --text-display--line-height: 0.98;
-  --text-title: clamp(2.5rem, 1.75rem + 3.1vw, 4.5rem);
-  --text-title--line-height: 1.02;
-  --text-heading: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
-  --text-heading--line-height: 1.1;
-  --text-sub: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
-  --text-sub--line-height: 1.22;
+  --text-display: clamp(3.375rem, 1.9rem + 5.6vw, 7rem);
+  --text-display--line-height: 0.95;
+  --text-title: clamp(2.875rem, 2rem + 3.7vw, 5.25rem);
+  --text-title--line-height: 0.98;
+  --text-heading: clamp(2.25rem, 1.8rem + 1.7vw, 3.25rem);
+  --text-heading--line-height: 1.04;
+  --text-sub: clamp(1.5rem, 1.38rem + 0.5vw, 1.875rem);
+  --text-sub--line-height: 1.14;
   --text-lede: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
   --text-lede--line-height: 1.5;
 }
@@ -68,12 +76,13 @@
     font-size: 1.125rem;
     line-height: 1.6;
   }
-  h1, h2, h3, legend, label, button, nav, input, select, textarea {
+  label, button, nav, input, select, textarea {
     font-family: var(--font-sans);
   }
   h1, h2, h3 {
-    font-weight: 500;
-    letter-spacing: -0.018em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -84,7 +93,7 @@
   }
   .on-dark :focus-visible { outline-color: var(--color-weld); }
   main:focus, h2:focus { outline: none; }
-  ::selection { background: var(--color-weld); color: var(--color-ink); }
+  ::selection { background: var(--color-madder); color: var(--color-white); }
 }
 
 @utility wrap {
@@ -121,17 +130,20 @@
   transition: background-color 160ms, color 160ms;
 }
 
-/* The gold thread in a swatch is pulled through when its row is pointed at or focused. */
-.pull {
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+/* The gold thread. It draws itself once when the page opens, or as its section scrolls into view. */
+.thread { stroke: var(--color-weld); fill: none; stroke-dasharray: 1; }
+.thread-open { animation: draw 2.8s cubic-bezier(0.45, 0, 0.15, 1) 0.4s backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@supports (animation-timeline: view()) {
+  .thread-scroll { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
 }
-.pull-on .pull,
-.pull-host:hover .pull,
-.pull-host:focus-visible .pull,
-.pull-host:focus-within .pull { transform: none; }
+
+/* Photos in links move closer when the link is pointed at. */
+.zoom { overflow: hidden; }
+.zoom img { transition: scale 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+:is(a, article):hover > .zoom img, a:focus-visible > .zoom img { scale: 1.035; }
 
 @media (prefers-reduced-motion: reduce) {
+  .thread { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

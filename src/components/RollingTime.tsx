@@ -21,7 +21,7 @@ function Digit({ value }: { value: string }) {
   }, [value, shown])
 
   return (
-    <span className="inline-block h-[1em] overflow-hidden align-top">
+    <span className="inline-block h-[1em] w-[0.46em] overflow-hidden text-center align-top">
       <span key={shown} ref={strip} className="relative block">
         <span className="block h-[1em]">{shown}</span>
         {shown !== value && <span className="absolute top-full left-0 block h-[1em]">{value}</span>}
