@@ -236,7 +236,7 @@ export const engagements: Engagement[] = [
     city: 'New York',
     client: 'Food ingredients exporter, southern India',
     text: 'Thirty conversations with buyers showed that the demand was in the Midwest, not on the coast. The first office opened there with two people.',
-    photo: 'spices',
+    photo: 'chicago',
     outcome: { figure: '30', label: 'conversations before the first lease' },
   },
   {

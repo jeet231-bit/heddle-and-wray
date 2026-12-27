@@ -49,7 +49,7 @@ All photos are free to use under the [Unsplash licence](https://unsplash.com/lic
 - [Containers and cranes at a port beside a blue sea](https://unsplash.com/photos/aerial-view-photo-of-freight-containers-Zuxxq0iHkN4) by Olga Subach
 - [A wooden meeting table beside a sunny window](https://unsplash.com/photos/beige-wooden-conference-table-_-KLkj7on_c) by Dane Deaner
 - [A long warehouse aisle with full shelves](https://unsplash.com/photos/a-large-warehouse-filled-with-lots-of-shelves-h3pVxOIpnzk) by Lance Chang
-- [Bowls of ground spices heaped into cones](https://unsplash.com/photos/a-variety-of-different-colored-spices-in-bowls-ob3t8XVTWF4) by loli mass
+- [The Chicago River and downtown towers in daylight](https://unsplash.com/photos/a-river-running-through-a-city-next-to-tall-buildings-6zciovKug3Q) by Acool rocket
 - [A floating dry dock with cranes](https://unsplash.com/photos/floating-dry-dock-with-harbor-cranes-nfpXt_5OLIA) by Rasmus Andersen
 - [Printed charts, a notebook and a calculator on a desk](https://unsplash.com/photos/a-person-holding-a-piece-of-paper-over-a-laptop-9PwLeZA-RGc) by Jakub Żerdzicki
 - [A pale stone facade with tall columns against a blue sky](https://unsplash.com/photos/a-tall-building-with-a-clock-on-the-top-of-it-6wteX_V2gpQ) by Jakub Pabis

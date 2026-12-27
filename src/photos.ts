@@ -11,7 +11,7 @@ export const photos = {
   port: {"alt":"Containers and cranes at a port beside a blue sea","width":2600,"height":1733,"widths":[480,800,1200,1800]},
   table: {"alt":"A wooden meeting table beside a sunny window","width":2600,"height":2080,"widths":[480,800,1200,1800]},
   warehouse: {"alt":"A long warehouse aisle with full shelves","width":2600,"height":1733,"widths":[480,800,1200,1800]},
-  spices: {"alt":"Bowls of ground spices heaped into cones","width":2600,"height":1733,"widths":[480,800,1200,1800]},
+  chicago: {"alt":"The Chicago River and downtown towers in daylight","width":2600,"height":1332,"widths":[480,800,1200,1800]},
   dock: {"alt":"A floating dry dock with cranes","width":2600,"height":1733,"widths":[480,800,1200,1800]},
   charts: {"alt":"Printed charts, a notebook and a calculator on a desk","width":2600,"height":1734,"widths":[480,800,1200,1800]},
   bank: {"alt":"A pale stone facade with tall columns against a blue sky","width":2600,"height":1733,"widths":[480,800,1200,1800]},

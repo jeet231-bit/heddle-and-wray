@@ -90,12 +90,11 @@
     "raw": "https://images.unsplash.com/photo-1644079446600-219068676743",
     "lift": 0.8
   },
-  "spices": {
-    "alt": "Bowls of ground spices heaped into cones",
-    "by": "loli mass",
-    "page": "https://unsplash.com/photos/a-variety-of-different-colored-spices-in-bowls-ob3t8XVTWF4",
-    "raw": "https://images.unsplash.com/photo-1635355995448-77b02d33621d",
-    "lift": 0.72
+  "chicago": {
+    "alt": "The Chicago River and downtown towers in daylight",
+    "by": "Acool rocket",
+    "page": "https://unsplash.com/photos/a-river-running-through-a-city-next-to-tall-buildings-6zciovKug3Q",
+    "raw": "https://images.unsplash.com/photo-1724320660920-b0d0a62b5155"
   },
   "dock": {
     "alt": "A floating dry dock with cranes",
